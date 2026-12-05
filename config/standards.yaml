@@ -85,3 +85,78 @@ sla_hours:
   ASSIGNED: 96
   UNDER_INVESTIGATION: 168
   ACTION_TAKEN: 72
+
+prs_classification:
+  source: "Central Pollution Control Board (CPCB) - Polluted River Stretches for Restoration of Water Quality (September 2025, Version-I), Chapter 1: Criteria for Identification and Classification"
+  polluted_bod_gt_mgl: 3.0
+  priority_classes:
+    - priority: "I"
+      min_bod_gt: 30.0
+      max_bod_lte: null
+      label: "Priority Class I (BOD > 30.0 mg/L)"
+    - priority: "II"
+      min_bod_gt: 20.0
+      max_bod_lte: 30.0
+      label: "Priority Class II (BOD 20.1 - 30.0 mg/L)"
+    - priority: "III"
+      min_bod_gt: 10.0
+      max_bod_lte: 20.0
+      label: "Priority Class III (BOD 10.1 - 20.0 mg/L)"
+    - priority: "IV"
+      min_bod_gt: 6.0
+      max_bod_lte: 10.0
+      label: "Priority Class IV (BOD 6.1 - 10.0 mg/L)"
+    - priority: "V"
+      min_bod_gt: 3.0
+      max_bod_lte: 6.0
+      label: "Priority Class V (BOD 3.1 - 6.0 mg/L)"
+
+sla_by_category_priority:
+  source: "Operational SLA matrix aligned with CPCB/NMCG grievance redressal escalation tiers"
+  default_hours: 72
+  categories:
+    industrial_outfall:
+      CRITICAL: 12
+      HIGH: 24
+      MEDIUM: 48
+      LOW: 72
+    industrial_discharge:
+      CRITICAL: 12
+      HIGH: 24
+      MEDIUM: 48
+      LOW: 72
+    sewage:
+      CRITICAL: 24
+      HIGH: 48
+      MEDIUM: 72
+      LOW: 96
+    oil_chemical:
+      CRITICAL: 12
+      HIGH: 24
+      MEDIUM: 48
+      LOW: 72
+    dead_fish:
+      CRITICAL: 12
+      HIGH: 24
+      MEDIUM: 48
+      LOW: 72
+    plastic_waste:
+      CRITICAL: 48
+      HIGH: 72
+      MEDIUM: 96
+      LOW: 168
+    other:
+      CRITICAL: 48
+      HIGH: 72
+      MEDIUM: 96
+      LOW: 168
+
+agency_routing:
+  source: "CPCB / MoEF&CC institutional responsibility mapping (SPCB for industrial outfalls, Jal Board for sewage, ULB for solid waste)"
+  industrial_outfall: "SPCB"
+  industrial_discharge: "SPCB"
+  oil_chemical: "SPCB"
+  dead_fish: "SPCB"
+  sewage: "JAL_BOARD"
+  plastic_waste: "ULB"
+  other: "ULB"

@@ -43,6 +43,13 @@ ENV/
 *.sqlite3
 backend/uploads/*
 !backend/uploads/.gitkeep
+backend/var/
+
+# Coverage & Test Reports
+coverage.xml
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
 
 # Operating System & IDEs
 .DS_Store
