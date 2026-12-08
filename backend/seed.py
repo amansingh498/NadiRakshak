@@ -1,11 +1,10 @@
 from datetime import datetime, timedelta
 import random
-from app.db import SessionLocal, init_db
+from app.db import SessionLocal
 from app.models.database import River, Station, Measurement, Incident, IncidentEvent, IncidentStatus, SeverityLevel, ConfidenceLevel
 from app.services.health_score import calculate_river_health_score
 
 def seed_database():
-    init_db()
     db = SessionLocal()
 
     # Check if already seeded

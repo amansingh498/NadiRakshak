@@ -10,9 +10,9 @@
 - Source config file: `config/standards.yaml`
 
 ## 2. Evidence Scoring & Anti-Spoofing Rules
-- **GPS Proximity**: Incidents located within $\le 500\text{ m}$ of registered river geometries receive positive verification weight.
-- **In-App Camera & pHash**: Perceptual hash calculated on ingestion to flag and down-rank duplicate image submissions.
-- **Corroboration**: Spatial clustering ($\le 1.0\text{ km}$) of citizen reports within 72 hours boosts confidence to HIGH.
+- **GPS Proximity**: Incidents located within <= 500 m of registered river geometries receive positive verification weight.
+- **In-App Camera & pHash**: 64-bit perceptual hash (pHash) calculated on ingestion. Duplicates are detected using Hamming distance <= 5 (`duplicate_phash_threshold: 5` in `config/standards.yaml`, ~7.8% bit difference), chosen to tolerate JPEG re-compression, resizing, and minor brightness shifts while avoiding false positives across distinct river scenes.
+- **Corroboration**: Spatial clustering (<= 1.0 km) of citizen reports within 72 hours boosts confidence to HIGH.
 
 ## 3. Impact & Metric Estimation
 - **Discharge Stopped (kL/day)**: Approximated based on standardized drain outfall capacity and municipal storm drain average flow models.

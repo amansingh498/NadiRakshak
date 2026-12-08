@@ -3,7 +3,7 @@ import yaml
 from pathlib import Path
 
 # Load standards configuration
-CONFIG_PATH = Path(__file__).resolve().parent.parent.parent / "config" / "standards.yaml"
+CONFIG_PATH = Path(__file__).resolve().parents[3] / "config" / "standards.yaml"
 
 def load_standards() -> Dict[str, Any]:
     if not CONFIG_PATH.exists():
@@ -26,7 +26,7 @@ def load_standards() -> Dict[str, Any]:
             ]
         }
     with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return dict(yaml.safe_load(f))
 
 STANDARDS = load_standards()
 

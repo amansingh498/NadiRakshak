@@ -1,6 +1,20 @@
 from datetime import datetime, timedelta
 import random
-from app.models.database import River, Station, Measurement, Incident, IncidentEvent, IncidentStatus, SeverityLevel, ConfidenceLevel
+from app.models.database import (
+    Agency,
+    ConfidenceLevel,
+    Incident,
+    IncidentEvent,
+    IncidentStatus,
+    Measurement,
+    River,
+    SeverityLevel,
+    Station,
+    User,
+    UserRole,
+)
+from app.services.auth import hash_password
+from app.services.audit import append_incident_event
 from app.services.health_score import calculate_river_health_score
 
 def seed_database_internal(db):
@@ -10,6 +24,45 @@ def seed_database_internal(db):
         return False
 
     print("Seeding database with realistic river stretches, stations, and incident demo data...")
+
+    # 0. Agencies & Demo Users (demo environment only)
+    agencies_data = [
+        {"name": "Municipal Corporation of Delhi (ULB)", "code": "ULB", "agency_type": "ULB"},
+        {"name": "Delhi Pollution Control Committee (SPCB)", "code": "SPCB", "agency_type": "SPCB"},
+        {"name": "Delhi Jal Board", "code": "JAL_BOARD", "agency_type": "JAL_BOARD"},
+        {"name": "District Ganga Committee", "code": "DGC", "agency_type": "DGC"},
+    ]
+    agencies_by_code = {}
+    for ag in agencies_data:
+        existing_ag = db.query(Agency).filter(Agency.code == ag["code"]).first()
+        if existing_ag is None:
+            existing_ag = Agency(**ag)
+            db.add(existing_ag)
+            db.flush()
+        agencies_by_code[ag["code"]] = existing_ag
+
+    demo_users = [
+        ("citizen@demo.nadirakshak.in", "Demo Citizen", UserRole.CITIZEN.value, None, True),
+        ("ngo@demo.nadirakshak.in", "Demo NGO Lab", UserRole.DATA_CONTRIBUTOR.value, None, True),
+        ("officer@demo.nadirakshak.in", "Demo SPCB Officer", UserRole.OFFICER.value, agencies_by_code["SPCB"].id, True),
+        ("supervisor@demo.nadirakshak.in", "Demo SPCB Supervisor", UserRole.SUPERVISOR.value, agencies_by_code["SPCB"].id, True),
+        ("admin@demo.nadirakshak.in", "Demo Admin", UserRole.ADMIN.value, None, True),
+    ]
+    for email, full_name, role, agency_id, is_approved in demo_users:
+        if db.query(User).filter(User.email == email).first() is None:
+            db.add(
+                User(
+                    email=email,
+                    full_name=full_name,
+                    hashed_password=hash_password("DemoPass123!"),
+                    role=role,
+                    agency_id=agency_id,
+                    is_active=True,
+                    is_approved=is_approved,
+                    is_demo=True,
+                )
+            )
+    db.flush()
 
     # 1. Rivers
     yamuna_coords = [
@@ -217,6 +270,7 @@ def seed_database_internal(db):
             status=inc["status"],
             assigned_to=inc["assigned_to"],
             assigned_org=inc["assigned_org"],
+            agency_id=agencies_by_code["SPCB"].id,
             is_demo=True,
             reported_at=rep_time,
             updated_at=rep_time + timedelta(hours=12)
@@ -225,28 +279,28 @@ def seed_database_internal(db):
         db.commit()
         db.refresh(incident_obj)
 
-        event = IncidentEvent(
-            incident_id=incident_obj.id,
+        append_incident_event(
+            db=db,
+            incident_id=int(incident_obj.id),
             from_status=None,
             to_status=IncidentStatus.REPORTED.value,
             actor_name="Citizen Guard",
             actor_role="citizen",
             note="Citizen reported pollution incident with verified GPS and in-app photo.",
-            created_at=rep_time
+            created_at=rep_time,
         )
-        db.add(event)
 
         if inc["status"] != IncidentStatus.REPORTED.value:
-            ev2 = IncidentEvent(
-                incident_id=incident_obj.id,
+            append_incident_event(
+                db=db,
+                incident_id=int(incident_obj.id),
                 from_status=IncidentStatus.REPORTED.value,
                 to_status=inc["status"],
-                actor_name=inc["assigned_to"] or "Command Center AI Dispatcher",
-                actor_role="authority",
+                actor_name=inc["assigned_to"] or "Command Center Dispatcher",
+                actor_role="officer",
                 note=f"Incident transitioned to {inc['status']}. Assigned to {inc['assigned_org'] or 'Local Cell'}.",
-                created_at=rep_time + timedelta(hours=10)
+                created_at=rep_time + timedelta(hours=10),
             )
-            db.add(ev2)
 
     db.commit()
     print("Database seeding completed successfully!")
