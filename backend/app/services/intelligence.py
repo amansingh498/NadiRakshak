@@ -65,25 +65,64 @@ def detect_hotspots(
 
     return hotspots
 
-def classify_pollution_image_rule_mock(
+def classify_incident_keywords(
     image_name: str,
-    description: str = ""
+    description: str = "",
 ) -> Dict[str, Any]:
     """
-    Lightweight rule/keyword + simulated triage classifier for incoming evidence photos.
-    Outputs: predicted type, confidence, and triage classification label.
+    Keyword-based rule heuristic for incoming incident descriptions/filenames.
+    Not a computer vision or ML model.
     """
     desc_lower = (image_name + " " + description).lower()
-    
+    base_meta = {
+        "method": "keyword_rule_heuristic",
+        "is_ml_model": False,
+        "disclaimer": "Keyword-based triage heuristic, not a computer vision or AI model.",
+    }
+
     if "foam" in desc_lower or "froth" in desc_lower or "toxic" in desc_lower:
-        return {"predicted_type": "industrial_discharge", "label": "Chemical / Industrial Froth", "confidence": 0.88}
+        return {
+            **base_meta,
+            "predicted_type": "industrial_discharge",
+            "label": "Chemical / Industrial Froth",
+            "confidence": 0.88,
+        }
     elif "plastic" in desc_lower or "bottle" in desc_lower or "garbage" in desc_lower or "trash" in desc_lower:
-        return {"predicted_type": "plastic_waste", "label": "Solid Waste / Plastic Accumulation", "confidence": 0.91}
+        return {
+            **base_meta,
+            "predicted_type": "plastic_waste",
+            "label": "Solid Waste / Plastic Accumulation",
+            "confidence": 0.91,
+        }
     elif "oil" in desc_lower or "slick" in desc_lower or "diesel" in desc_lower or "black" in desc_lower:
-        return {"predicted_type": "oil_chemical", "label": "Oil / Hydrocarbon Discharge", "confidence": 0.85}
+        return {
+            **base_meta,
+            "predicted_type": "oil_chemical",
+            "label": "Oil / Hydrocarbon Discharge",
+            "confidence": 0.85,
+        }
     elif "dead" in desc_lower or "fish" in desc_lower:
-        return {"predicted_type": "dead_fish", "label": "Fish Mortality / Severe Hypoxia", "confidence": 0.94}
+        return {
+            **base_meta,
+            "predicted_type": "dead_fish",
+            "label": "Fish Mortality / Severe Hypoxia",
+            "confidence": 0.94,
+        }
     elif "sewage" in desc_lower or "drain" in desc_lower or "nala" in desc_lower or "nallah" in desc_lower:
-        return {"predicted_type": "sewage", "label": "Untreated Domestic Sewage Outfall", "confidence": 0.89}
+        return {
+            **base_meta,
+            "predicted_type": "sewage",
+            "label": "Untreated Domestic Sewage Outfall",
+            "confidence": 0.89,
+        }
     else:
-        return {"predicted_type": "sewage", "label": "Potential Effluent Discharge", "confidence": 0.72}
+        return {
+            **base_meta,
+            "predicted_type": "sewage",
+            "label": "Potential Effluent Discharge",
+            "confidence": 0.72,
+        }
+
+
+# Backwards-compatible alias
+classify_pollution_image_rule_mock = classify_incident_keywords

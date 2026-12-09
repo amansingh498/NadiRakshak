@@ -33,6 +33,48 @@ def compute_image_phash(image_bytes: bytes) -> Optional[str]:
     except Exception:
         return None
 
+
+def phash_hamming_distance(hash1: str, hash2: str) -> int:
+    """Compute Hamming distance between two hex pHash strings."""
+    if not imagehash:
+        raise RuntimeError("imagehash is required for Hamming distance calculation.")
+    return int(imagehash.hex_to_hash(hash1) - imagehash.hex_to_hash(hash2))
+
+
+def is_phash_duplicate(
+    new_hash: Optional[str],
+    existing_hashes: List[str],
+    threshold: Optional[int] = None,
+) -> tuple[bool, Optional[int]]:
+    """
+    Compare new_hash against existing_hashes using configurable Hamming distance threshold.
+    Returns (is_duplicate, min_distance).
+    """
+    if not new_hash or not existing_hashes or not imagehash:
+        return False, None
+
+    if threshold is None:
+        from app.services.health_score import STANDARDS
+
+        threshold = int(
+            STANDARDS.get("evidence_scoring", {}).get("duplicate_phash_threshold", 5)
+        )
+
+    min_dist: Optional[int] = None
+    for existing in existing_hashes:
+        if not existing:
+            continue
+        try:
+            dist = phash_hamming_distance(new_hash, existing)
+        except Exception:
+            continue
+        if min_dist is None or dist < min_dist:
+            min_dist = dist
+
+    if min_dist is not None and min_dist <= threshold:
+        return True, min_dist
+    return False, min_dist
+
 def compute_evidence_score(
     distance_to_river_m: float,
     has_photo: bool,
@@ -106,7 +148,13 @@ def calculate_severity(
     """
     Determines severity: LOW, MEDIUM, HIGH, CRITICAL.
     """
-    high_impact_types = ["industrial_discharge", "chemical", "oil_chemical", "dead_fish"]
+    high_impact_types = [
+        "industrial_discharge",
+        "industrial_outfall",
+        "chemical",
+        "oil_chemical",
+        "dead_fish",
+    ]
     
     if pollution_type in high_impact_types and (evidence_score >= 60.0 or nearby_critical_wq):
         return "CRITICAL"
