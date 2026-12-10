@@ -1,13 +1,30 @@
 import React from 'react';
 import { 
   Droplets, ShieldCheck, Activity, AlertTriangle, FileText, Sparkles, 
-  Search, UploadCloud, BellRing 
+  Search, UploadCloud, BellRing, LogIn, LogOut 
 } from 'lucide-react';
+import { AuthUser } from '../contexts/AuthContext';
+import { useTranslation } from 'react-i18next';
+
+export type NavTab =
+  | 'map'
+  | 'prs'
+  | 'report'
+  | 'my-reports'
+  | 'authority'
+  | 'supervisor'
+  | 'admin'
+  | 'impact'
+  | 'standards'
+  | 'login'
+  | 'register';
 
 interface NavbarProps {
-  activeTab: 'map' | 'report' | 'authority' | 'impact' | 'standards';
-  setActiveTab: (tab: 'map' | 'report' | 'authority' | 'impact' | 'standards') => void;
+  activeTab: NavTab;
+  setActiveTab: (tab: NavTab) => void;
   activeRiver: string;
+  user: AuthUser | null;
+  onLogout: () => void;
   onOpenAlerts?: () => void;
   onOpenBatchUpload?: () => void;
   onOpenTrack?: () => void;
@@ -17,38 +34,40 @@ export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   setActiveTab,
   activeRiver,
+  user,
+  onLogout,
   onOpenAlerts,
   onOpenBatchUpload,
   onOpenTrack
 }) => {
-
+  const { t, i18n } = useTranslation();
+  const canAccessAuthority =
+    user !== null && ['officer', 'supervisor', 'admin'].includes(user.role);
+  const canUploadBatch =
+    user !== null && ['data_contributor', 'admin'].includes(user.role);
 
   const navItems = [
-    { id: 'map', label: 'River Map', icon: Activity, color: '#38bdf8' },
-    { id: 'report', label: 'Report', icon: AlertTriangle, color: '#fb7185' },
-    { id: 'authority', label: 'Authority', icon: ShieldCheck, color: '#60a5fa' },
-    { id: 'impact', label: 'Impact', icon: Sparkles, color: '#34d399' },
-    { id: 'standards', label: 'Standards', icon: FileText, color: '#fbbf24' },
-  ] as const;
+    { id: 'map' as const, label: t('nav.map'), icon: Activity, color: '#38bdf8', visible: true },
+    { id: 'prs' as const, label: t('nav.prsTrends'), icon: Activity, color: '#38bdf8', visible: true },
+    { id: 'report' as const, label: t('nav.report'), icon: AlertTriangle, color: '#38bdf8', visible: true },
+    { id: 'my-reports' as const, label: 'My Reports', icon: FileText, color: '#38bdf8', visible: user?.role === 'citizen' },
+    { id: 'authority' as const, label: t('nav.authority'), icon: ShieldCheck, color: '#38bdf8', visible: canAccessAuthority },
+    { id: 'supervisor' as const, label: 'Supervisor', icon: ShieldCheck, color: '#38bdf8', visible: user?.role === 'supervisor' || user?.role === 'admin' },
+    { id: 'admin' as const, label: 'Admin', icon: ShieldCheck, color: '#38bdf8', visible: user?.role === 'admin' },
+    { id: 'impact' as const, label: t('nav.impact'), icon: Sparkles, color: '#38bdf8', visible: true },
+    { id: 'standards' as const, label: t('nav.standards'), icon: FileText, color: '#38bdf8', visible: true },
+  ].filter((item) => item.visible);
 
   return (
     <header style={{
       position: 'sticky',
       top: 0,
       zIndex: 1000,
-      background: 'rgba(8, 14, 26, 0.85)',
-      backdropFilter: 'blur(20px)',
-      borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+      background: 'var(--bg-surface)',
+      borderBottom: '1px solid var(--border-subtle)',
       padding: '10px 20px',
     }}>
-      <div style={{
-        maxWidth: '1440px',
-        margin: '0 auto',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '16px'
-      }}>
+      <div className="nav-bar-inner">
         
         {/* Left: Brand Identity */}
         <div 
@@ -167,7 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
 
           {/* Upload Lab CSV */}
-          {onOpenBatchUpload && (
+          {onOpenBatchUpload && canUploadBatch && (
             <button
               onClick={onOpenBatchUpload}
               style={{
@@ -216,6 +235,82 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Divider */}
           <div style={{ width: '1px', height: '24px', background: 'rgba(255, 255, 255, 0.1)', margin: '0 2px' }} />
+
+          {/* Language Switcher (EN / HI) */}
+          <button
+            type="button"
+            onClick={() => i18n.changeLanguage(i18n.language === 'hi' ? 'en' : 'hi')}
+            style={{
+              padding: '5px 9px',
+              borderRadius: '8px',
+              border: '1px solid #334155',
+              background: 'transparent',
+              color: '#cbd5e1',
+              fontSize: '0.75rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            {i18n.language === 'hi' ? 'EN' : 'HI'}
+          </button>
+
+          {/* Auth Controls */}
+          {user ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span
+                style={{
+                  fontSize: '0.75rem',
+                  color: '#cbd5e1',
+                  padding: '4px 8px',
+                  borderRadius: '6px',
+                  border: '1px solid #334155',
+                  background: '#0f172a',
+                }}
+              >
+                {user.full_name} ({user.role})
+              </span>
+              <button
+                type="button"
+                onClick={onLogout}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  padding: '6px 10px',
+                  borderRadius: '8px',
+                  background: 'transparent',
+                  border: '1px solid #334155',
+                  color: '#e2e8f0',
+                  fontSize: '0.78rem',
+                  cursor: 'pointer',
+                }}
+              >
+                <LogOut size={13} />
+                <span>Sign Out</span>
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setActiveTab('login')}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '6px 12px',
+                borderRadius: '8px',
+                background: '#0284c7',
+                border: 'none',
+                color: '#ffffff',
+                fontSize: '0.78rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              <LogIn size={13} />
+              <span>Sign In</span>
+            </button>
+          )}
 
           {/* Pilot Basin Badge */}
           <div style={{

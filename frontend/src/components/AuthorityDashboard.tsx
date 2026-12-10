@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Incident, IncidentEvent } from '../types';
 import { CheckCircle2, AlertOctagon, ArrowRight, FileDown, Printer } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 
 interface AuthorityDashboardProps {
   incidents: Incident[];
@@ -21,6 +22,7 @@ export const AuthorityDashboard: React.FC<AuthorityDashboardProps> = ({
   incidents,
   onIncidentUpdated
 }) => {
+  const { authFetch } = useAuth();
   const [selectedIncidentId, setSelectedIncidentId] = useState<number | null>(incidents[0]?.id || null);
   const [incidentDetail, setIncidentDetail] = useState<{
     incident: Incident;
@@ -33,11 +35,10 @@ export const AuthorityDashboard: React.FC<AuthorityDashboardProps> = ({
   const [severityFilter, setSeverityFilter] = useState<string>('ALL');
   const [transitioning, setTransitioning] = useState<boolean>(false);
   const [noteInput, setNoteInput] = useState<string>('');
-  const officerName = 'Inspector R. K. Verma';
 
   const fetchDetail = (id: number) => {
     setSelectedIncidentId(id);
-    fetch(`/api/incidents/${id}`)
+    authFetch(`/api/incidents/${id}`)
       .then(res => res.json())
       .then(data => setIncidentDetail(data))
       .catch(err => console.error('Failed to fetch detail', err));
@@ -82,13 +83,11 @@ export const AuthorityDashboard: React.FC<AuthorityDashboardProps> = ({
     if (!selectedIncidentId) return;
     setTransitioning(true);
     try {
-      await fetch(`/api/incidents/${selectedIncidentId}/transition`, {
+      await authFetch(`/api/incidents/${selectedIncidentId}/transition`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           target_status: targetStatus,
-          actor_name: officerName,
-          actor_role: 'authority',
           note: noteInput || `Transitioned to ${targetStatus} after on-site review.`,
           baseline_bod: 22.4,
           baseline_do: 0.8,

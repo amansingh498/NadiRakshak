@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { GhatAdvisoryItem, GhatAdvisoryResponse } from '../types';
 import { ShieldCheck, AlertTriangle, XCircle, Search, Droplet } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface GhatSafetyAdvisoryProps {
   riverId: number;
@@ -13,6 +14,7 @@ export const GhatSafetyAdvisory: React.FC<GhatSafetyAdvisoryProps> = ({
   riverName,
   onSelectGhat
 }) => {
+  const { t } = useTranslation();
   const [advisoryData, setAdvisoryData] = useState<GhatAdvisoryResponse | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGhatId, setSelectedGhatId] = useState<number | null>(null);
@@ -64,13 +66,13 @@ export const GhatSafetyAdvisory: React.FC<GhatSafetyAdvisoryProps> = ({
           </div>
           <div>
             <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              Is It Safe to Bathe Today? (तीर्थ स्नान गाइड)
+              {t('ghat.title')}
               <span style={{ fontSize: '0.65rem', padding: '2px 8px', borderRadius: '9999px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', fontWeight: 700 }}>
                 CPCB Class B
               </span>
             </h3>
             <p style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-              Real-time ritual bathing & health safety guide for {riverName} ghats.
+              {t('ghat.informationalNotice')} ({riverName})
             </p>
           </div>
         </div>

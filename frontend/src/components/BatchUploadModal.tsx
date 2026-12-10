@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { UploadCloud, FileSpreadsheet, Check, AlertCircle, X, Download, ShieldCheck } from 'lucide-react';
 import { River } from '../types';
+import { useAuth } from '../contexts/AuthContext';
 
 interface BatchUploadModalProps {
   isOpen: boolean;
@@ -15,6 +16,7 @@ export const BatchUploadModal: React.FC<BatchUploadModalProps> = ({
   rivers,
   onUploadSuccess
 }) => {
+  const { authFetch } = useAuth();
   const [selectedRiverId, setSelectedRiverId] = useState<number>(rivers[0]?.id || 1);
   const [sourceName, setSourceName] = useState<string>('Delhi Water Watch (NGO)');
   const [csvText, setCsvText] = useState<string>(
@@ -90,7 +92,7 @@ export const BatchUploadModal: React.FC<BatchUploadModalProps> = ({
         });
       }
 
-      const res = await fetch('/api/measurements/batch', {
+      const res = await authFetch('/api/measurements/batch', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ measurements })

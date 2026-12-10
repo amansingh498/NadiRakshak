@@ -1,5 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Navbar } from './components/Navbar';
+import React, { useState } from 'react';
+import { QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
+import { fetchJson, queryClient } from './api/client';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { Navbar, NavTab } from './components/Navbar';
 import { RiverHealthMap } from './components/RiverHealthMap';
 import { CitizenReportForm } from './components/CitizenReportForm';
 import { AuthorityDashboard } from './components/AuthorityDashboard';
@@ -8,168 +11,71 @@ import { StandardsView } from './components/StandardsView';
 import { TelegramAlertModal } from './components/TelegramAlertModal';
 import { BatchUploadModal } from './components/BatchUploadModal';
 import { TrackComplaintModal } from './components/TrackComplaintModal';
+import { PRSTrendsView } from './components/PRSTrendsView';
+import { AccessDeniedPage, LoginPage, RegisterPage } from './components/AuthPages';
+import {
+  AdminUsersAgenciesView,
+  CitizenReportsView,
+  SupervisorAssignmentView,
+} from './components/RoleViews';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { River, Incident, Hotspot } from './types';
-import { ExternalLink, RefreshCw, X, AlertCircle, CheckCircle2 } from 'lucide-react';
 
-export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'map' | 'report' | 'authority' | 'impact' | 'standards'>('map');
-  const [rivers, setRivers] = useState<River[]>([]);
+const AppContent: React.FC = () => {
+  const { user, logout, authFetch } = useAuth();
+  const qc = useQueryClient();
+  const [activeTab, setActiveTab] = useState<NavTab>('map');
   const [selectedRiverId, setSelectedRiverId] = useState<number>(1);
-  const [incidents, setIncidents] = useState<Incident[]>([]);
-  const [hotspots, setHotspots] = useState<Hotspot[]>([]);
   const [isAlertsOpen, setIsAlertsOpen] = useState<boolean>(false);
   const [isBatchUploadOpen, setIsBatchUploadOpen] = useState<boolean>(false);
   const [isTrackOpen, setIsTrackOpen] = useState<boolean>(false);
-  const [showServerBanner, setShowServerBanner] = useState<boolean>(true);
-  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
-  const [backendReady, setBackendReady] = useState<boolean>(false);
 
-  const loadRiversAndIncidents = async () => {
-    setIsRefreshing(true);
-    try {
-      const [riversRes, incidentsRes, hotspotsRes] = await Promise.all([
-        fetch('/api/rivers'),
-        fetch('/api/incidents'),
-        fetch('/api/hotspots')
-      ]);
+  const riversQ = useQuery<River[]>({
+    queryKey: ['rivers'],
+    queryFn: () => fetchJson<River[]>('/api/rivers?limit=50&offset=0'),
+  });
 
-      const riversData = await riversRes.json();
-      const incidentsData = await incidentsRes.json();
-      const hotspotsData = await hotspotsRes.json();
+  const hotspotsQ = useQuery<{ count: number; clusters: Hotspot[] }>({
+    queryKey: ['hotspots'],
+    queryFn: () => fetchJson<{ count: number; clusters: Hotspot[] }>('/api/hotspots?limit=50&offset=0'),
+  });
 
-      setRivers(riversData);
-      setIncidents(incidentsData);
-      setHotspots(hotspotsData.clusters || []);
-      if (riversData && riversData.length > 0) {
-        setBackendReady(true);
-        if (!selectedRiverId) {
-          setSelectedRiverId(riversData[0].id);
-        }
-      }
-    } catch (err) {
-      console.error('Failed to load application data', err);
-      setBackendReady(false);
-    } finally {
-      setIsRefreshing(false);
-    }
+  const incidentsQ = useQuery<Incident[]>({
+    queryKey: ['incidents', user?.id, user?.role],
+    queryFn: () => fetchJson<Incident[]>('/api/incidents?limit=50&offset=0', authFetch),
+    enabled: Boolean(user && user.role !== 'data_contributor'),
+  });
+
+  const rivers = riversQ.data ?? [];
+  const hotspots = hotspotsQ.data?.clusters ?? [];
+  const incidents = incidentsQ.data ?? [];
+  const currentRiver = rivers.find((r) => r.id === selectedRiverId) || rivers[0];
+
+  const refreshAll = () => {
+    qc.invalidateQueries({ queryKey: ['rivers'] });
+    qc.invalidateQueries({ queryKey: ['hotspots'] });
+    qc.invalidateQueries({ queryKey: ['incidents'] });
   };
-
-  useEffect(() => {
-    loadRiversAndIncidents();
-  }, []);
-
-  const currentRiver = rivers.find(r => r.id === selectedRiverId);
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      
-      {/* Free Cloud Server Notice Banner */}
-      {showServerBanner && (
-        <div style={{
-          background: backendReady 
-            ? 'linear-gradient(90deg, rgba(6, 78, 59, 0.95), rgba(15, 23, 42, 0.95))'
-            : 'linear-gradient(90deg, rgba(124, 45, 18, 0.95), rgba(30, 27, 75, 0.95))',
-          borderBottom: backendReady ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(249, 115, 22, 0.35)',
-          padding: '8px 18px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          fontSize: '0.82rem',
-          color: '#f8fafc',
-          backdropFilter: 'blur(10px)',
-          zIndex: 1100
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            {backendReady ? (
-              <CheckCircle2 size={16} color="#34d399" style={{ flexShrink: 0 }} />
-            ) : (
-              <AlertCircle size={16} color="#fb923c" style={{ flexShrink: 0 }} />
-            )}
-            
-            <span>
-              {backendReady ? (
-                <span>
-                  🟢 <strong>Server Online & Active:</strong> Real-time river telemetry, satellite NDTI, and incident reporting are live.
-                </span>
-              ) : (
-                <span>
-                  ⚡ <strong>Notice:</strong> The free cloud backend sleeps after inactivity. If data is not loading, click to wake up the server.
-                </span>
-              )}
-            </span>
-
-            <a
-              href="https://nadirakshak.onrender.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '3px 10px',
-                borderRadius: '6px',
-                background: 'rgba(255, 255, 255, 0.15)',
-                border: '1px solid rgba(255, 255, 255, 0.25)',
-                color: '#ffffff',
-                textDecoration: 'none',
-                fontWeight: 700,
-                fontSize: '0.75rem',
-                marginLeft: '6px'
-              }}
-            >
-              <span>1. Open & Wakeup Server</span>
-              <ExternalLink size={12} />
-            </a>
-
-            <button
-              onClick={loadRiversAndIncidents}
-              disabled={isRefreshing}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '3px 10px',
-                borderRadius: '6px',
-                background: 'rgba(56, 189, 248, 0.2)',
-                border: '1px solid rgba(56, 189, 248, 0.4)',
-                color: '#38bdf8',
-                fontWeight: 700,
-                fontSize: '0.75rem',
-                cursor: isRefreshing ? 'wait' : 'pointer'
-              }}
-            >
-              <RefreshCw size={12} className={isRefreshing ? 'spin' : ''} />
-              <span>{isRefreshing ? 'Reconnecting...' : '2. Refresh App Data'}</span>
-            </button>
-          </div>
-
-          <button
-            onClick={() => setShowServerBanner(false)}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#94a3b8',
-              cursor: 'pointer',
-              padding: '4px',
-              display: 'flex',
-              alignItems: 'center'
-            }}
-            title="Dismiss notice"
-          >
-            <X size={16} />
-          </button>
-        </div>
-      )}
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         activeRiver={currentRiver?.name || 'Yamuna (Delhi Stretch)'}
+        user={user}
+        onLogout={() => {
+          logout();
+          setActiveTab('map');
+        }}
         onOpenAlerts={() => setIsAlertsOpen(true)}
         onOpenBatchUpload={() => setIsBatchUploadOpen(true)}
         onOpenTrack={() => setIsTrackOpen(true)}
       />
-
 
       <TelegramAlertModal
         isOpen={isAlertsOpen}
@@ -182,57 +88,110 @@ export const App: React.FC = () => {
         onClose={() => setIsBatchUploadOpen(false)}
         rivers={rivers}
         onUploadSuccess={() => {
-          loadRiversAndIncidents();
+          refreshAll();
           setIsBatchUploadOpen(false);
         }}
       />
 
-      <TrackComplaintModal
-        isOpen={isTrackOpen}
-        onClose={() => setIsTrackOpen(false)}
-      />
+      <TrackComplaintModal isOpen={isTrackOpen} onClose={() => setIsTrackOpen(false)} />
 
-
-      <main style={{ flex: 1 }}>
+      <main id="main-content" style={{ flex: 1 }}>
         {activeTab === 'map' && (
           <RiverHealthMap
             rivers={rivers}
-            selectedRiverId={selectedRiverId}
+            selectedRiverId={currentRiver?.id || selectedRiverId}
             onSelectRiver={(id) => setSelectedRiverId(id)}
             incidents={incidents}
             hotspots={hotspots}
           />
         )}
 
-        {activeTab === 'report' && (
-          <CitizenReportForm
-            rivers={rivers}
-            selectedRiverId={selectedRiverId}
-            onReportSuccess={() => {
-              loadRiversAndIncidents();
-            }}
+        {activeTab === 'prs' && <PRSTrendsView />}
+
+        {activeTab === 'report' &&
+          (user ? (
+            user.role === 'citizen' ? (
+              <CitizenReportForm
+                rivers={rivers}
+                selectedRiverId={currentRiver?.id || selectedRiverId}
+                onReportSuccess={refreshAll}
+              />
+            ) : (
+              <AccessDeniedPage statusCode={403} onGoHome={() => setActiveTab('map')} />
+            )
+          ) : (
+            <AccessDeniedPage
+              statusCode={401}
+              onGoLogin={() => setActiveTab('login')}
+              onGoHome={() => setActiveTab('map')}
+            />
+          ))}
+
+        {activeTab === 'my-reports' &&
+          (user?.role === 'citizen' ? (
+            <CitizenReportsView />
+          ) : (
+            <AccessDeniedPage statusCode={403} onGoHome={() => setActiveTab('map')} />
+          ))}
+
+        {activeTab === 'authority' &&
+          (user ? (
+            ['officer', 'supervisor', 'admin'].includes(user.role) ? (
+              <AuthorityDashboard incidents={incidents} onIncidentUpdated={refreshAll} />
+            ) : (
+              <AccessDeniedPage statusCode={403} onGoHome={() => setActiveTab('map')} />
+            )
+          ) : (
+            <AccessDeniedPage
+              statusCode={401}
+              onGoLogin={() => setActiveTab('login')}
+              onGoHome={() => setActiveTab('map')}
+            />
+          ))}
+
+        {activeTab === 'supervisor' &&
+          (user && ['supervisor', 'admin'].includes(user.role) ? (
+            <SupervisorAssignmentView />
+          ) : (
+            <AccessDeniedPage statusCode={403} onGoHome={() => setActiveTab('map')} />
+          ))}
+
+        {activeTab === 'admin' &&
+          (user?.role === 'admin' ? (
+            <AdminUsersAgenciesView />
+          ) : (
+            <AccessDeniedPage statusCode={403} onGoHome={() => setActiveTab('map')} />
+          ))}
+
+        {activeTab === 'impact' && <ImpactMetricsView />}
+        {activeTab === 'standards' && <StandardsView />}
+
+        {activeTab === 'login' && (
+          <LoginPage
+            onSuccess={() => setActiveTab('map')}
+            onSwitchMode={() => setActiveTab('register')}
           />
         )}
 
-        {activeTab === 'authority' && (
-          <AuthorityDashboard
-            incidents={incidents}
-            onIncidentUpdated={() => {
-              loadRiversAndIncidents();
-            }}
+        {activeTab === 'register' && (
+          <RegisterPage
+            onSuccess={() => setActiveTab('login')}
+            onSwitchMode={() => setActiveTab('login')}
           />
-        )}
-
-        {activeTab === 'impact' && (
-          <ImpactMetricsView />
-        )}
-
-        {activeTab === 'standards' && (
-          <StandardsView />
         )}
       </main>
     </div>
   );
 };
+
+export const App: React.FC = () => (
+  <ErrorBoundary>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </QueryClientProvider>
+  </ErrorBoundary>
+);
 
 export default App;

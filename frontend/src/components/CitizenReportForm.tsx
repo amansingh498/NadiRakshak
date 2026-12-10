@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Camera, MapPin, AlertTriangle, ShieldCheck, CheckCircle2, RefreshCw, Info } from 'lucide-react';
 import { River } from '../types';
+import { useAuth } from '../contexts/AuthContext';
 
 interface CitizenReportFormProps {
   rivers: River[];
@@ -13,6 +14,7 @@ export const CitizenReportForm: React.FC<CitizenReportFormProps> = ({
   selectedRiverId,
   onReportSuccess
 }) => {
+  const { authFetch } = useAuth();
   const [riverId, setRiverId] = useState<number>(selectedRiverId || (rivers[0]?.id ?? 1));
   const [pollutionType, setPollutionType] = useState<string>('industrial_discharge');
   const [locationName, setLocationName] = useState<string>('ITO Bridge / Ring Road Outfall');
@@ -63,7 +65,7 @@ export const CitizenReportForm: React.FC<CitizenReportFormProps> = ({
     }
 
     try {
-      const res = await fetch('/api/incidents', {
+      const res = await authFetch('/api/incidents', {
         method: 'POST',
         body: formData
       });
@@ -117,9 +119,9 @@ export const CitizenReportForm: React.FC<CitizenReportFormProps> = ({
             </div>
 
             <div className="card-subtle">
-              <span style={{ fontSize: '0.75rem', color: '#94a3b8', display: 'block' }}>AI Triage Suggestion</span>
+              <span style={{ fontSize: '0.75rem', color: '#94a3b8', display: 'block' }}>Rule Triage Suggestion</span>
               <strong style={{ fontSize: '1.1rem', color: '#fbbf24' }}>
-                {result.ai_triage?.label} ({Math.round((result.ai_triage?.confidence || 0.8) * 100)}%)
+                {result.rule_triage?.label} ({Math.round((result.rule_triage?.confidence || 0.8) * 100)}%)
               </strong>
             </div>
           </div>
@@ -171,6 +173,7 @@ export const CitizenReportForm: React.FC<CitizenReportFormProps> = ({
                   className="input-field"
                 >
                   <option value="sewage">Untreated Sewage / Drain Outfall</option>
+                  <option value="industrial_outfall">Industrial Outfall (SPCB)</option>
                   <option value="industrial_discharge">Toxic Chemical Effluent / Foam</option>
                   <option value="plastic_waste">Solid Plastic & Religious Waste</option>
                   <option value="oil_chemical">Oil Spill / Fuel Slick</option>
