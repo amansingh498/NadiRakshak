@@ -2,24 +2,58 @@ import os
 import json
 import uuid
 from datetime import datetime, timedelta
-from typing import List, Optional
-from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form, Query
+from typing import List, Literal, Optional
+from fastapi import FastAPI, Depends, Header, HTTPException, Request, UploadFile, File, Form, Query
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.db import get_db, init_db
+from app.config import get_settings
+from app.db import SessionLocal, get_db
+from app.middleware import (
+    RequestIDAndLoggingMiddleware,
+    RequestSizeLimitMiddleware,
+    SecurityHeadersMiddleware,
+)
 from app.models.database import (
     River, Station, Measurement, Incident, IncidentEvent, Hotspot, ImpactSnapshot, User,
-    IncidentStatus, ConfidenceLevel, SeverityLevel
+    PollutedRiverStretch, IncidentStatus, ConfidenceLevel, SeverityLevel
 )
+from app.permissions import get_current_user, public_policy, require_permission
+from app.routers.auth import router as auth_router
+from app.services.audit import append_incident_event, verify_all_chains, verify_incident_chain
+from app.services.cpcb_loader import load_cpcb_stretches_into_db
 from app.services.health_score import calculate_river_health_score, STANDARDS
-from app.services.lifecycle import is_transition_valid, check_sla_breach
-from app.services.evidence import (
-    haversine_distance, compute_image_phash, compute_evidence_score, calculate_severity
+from app.services.incidents import (
+    get_incident_for_user,
+    list_incidents_for_user,
+    transition_incident_for_user,
 )
-from app.services.intelligence import detect_hotspots, classify_pollution_image_rule_mock
+from app.services.ingestion import (
+    BatchValidationError,
+    ingest_measurement_rows,
+    parse_csv_measurement_rows,
+)
+from app.services.lifecycle import check_sla_breach, resolve_agency_for_category
+from app.services.prs_classifier import classify_prs_priority
+from app.services.rate_limit import public_rate_limiter, write_rate_limiter
+from app.services.upload import (
+    UploadValidationError,
+    save_upload_outside_webroot,
+    validate_and_strip_image,
+    validate_csv_upload,
+)
+from app.services.evidence import (
+    haversine_distance,
+    compute_image_phash,
+    is_phash_duplicate,
+    compute_evidence_score,
+    calculate_severity,
+)
+from app.services.intelligence import detect_hotspots, classify_incident_keywords
 
 app = FastAPI(
     title="NadiRakshak API - River Health Platform",
@@ -27,45 +61,128 @@ app = FastAPI(
     version="1.0.0"
 )
 
+settings = get_settings()
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(RequestSizeLimitMiddleware, max_bytes=settings.max_request_size_bytes)
+app.add_middleware(RequestIDAndLoggingMiddleware)
+app.include_router(auth_router)
 
-# Uploads directory
-UPLOAD_DIR = os.path.join(os.path.dirname(__file__), "..", "uploads")
+
+def _problem_response(
+    request: Request,
+    status_code: int,
+    title: str,
+    detail: object,
+    headers: Optional[dict[str, str]] = None,
+) -> JSONResponse:
+    req_id = getattr(request.state, "request_id", None)
+    return JSONResponse(
+        status_code=status_code,
+        media_type="application/problem+json",
+        headers=headers,
+        content={
+            "type": f"https://httpstatuses.com/{status_code}",
+            "title": title,
+            "status": status_code,
+            "detail": detail,
+            "instance": str(request.url.path),
+            "request_id": req_id,
+        },
+    )
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException) -> JSONResponse:
+    return _problem_response(
+        request,
+        exc.status_code,
+        "HTTP Error",
+        exc.detail,
+        headers=dict(exc.headers) if exc.headers else None,
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+    return _problem_response(request, 422, "Validation Error", exc.errors())
+
+
+def rate_limit_public(request: Request) -> None:
+    if not settings.rate_limit_enabled:
+        return
+    host = request.client.host if request.client else "unknown"
+    allowed, retry_after = public_rate_limiter.check(f"pub:{host}")
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail="Rate limit exceeded for public endpoint.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+
+def rate_limit_write(request: Request) -> None:
+    if not settings.rate_limit_enabled:
+        return
+    host = request.client.host if request.client else "unknown"
+    allowed, retry_after = write_rate_limiter.check(f"write:{host}")
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail="Rate limit exceeded for write endpoint.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+
+# Uploads stored outside web root (never mounted via StaticFiles)
+UPLOAD_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", settings.upload_dir))
 os.makedirs(UPLOAD_DIR, exist_ok=True)
-app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 
 from app.services.seeder import seed_database_internal
 
 @app.on_event("startup")
 def on_startup():
-    init_db()
-    try:
-        from app.db import SessionLocal
-        db = SessionLocal()
-        seed_database_internal(db)
-        db.close()
-    except Exception as e:
-        print(f"Startup seed notice: {e}")
+    if settings.env == "demo" and settings.auto_seed_demo:
+        try:
+            db = SessionLocal()
+            seed_database_internal(db)
+            db.close()
+        except Exception as e:
+            print(f"Startup seed notice: {e}")
 
-@app.get("/")
+@app.get("/health", dependencies=[Depends(public_policy)])
+def liveness_check():
+    """Liveness probe."""
+    return {"status": "ok"}
+
+
+@app.get("/ready", dependencies=[Depends(public_policy)])
+def readiness_check(db: Session = Depends(get_db)):
+    """Readiness probe verifying database connectivity."""
+    try:
+        db.execute(text("SELECT 1"))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Database unavailable: {exc}") from exc
+    return {"status": "ready"}
+
+
+@app.get("/", dependencies=[Depends(public_policy), Depends(rate_limit_public)])
 def backend_root_status(db: Session = Depends(get_db)):
-    """Backend root endpoint confirming server wakeup and database status."""
+    """Backend root endpoint confirming server status."""
     rivers_count = db.query(River).count()
-    if rivers_count == 0:
-        seed_database_internal(db)
-        rivers_count = db.query(River).count()
     return {
         "status": "online",
-        "message": "🟢 NadiRakshak Backend Server is Awake & Active!",
-        "database_status": "initialized",
+        "env": settings.env,
+        "message": "NadiRakshak Backend Server is Awake & Active.",
+        "database_status": "connected",
         "monitored_rivers": rivers_count,
-        "instructions": "You can now return to https://nadi-rakshak-ruby.vercel.app and click 'Refresh Data'."
     }
 
 
@@ -96,23 +213,27 @@ class MeasurementCreate(BaseModel):
 
 class IncidentTransitionRequest(BaseModel):
     target_status: str
-    actor_name: str = "Authority Officer"
-    actor_role: str = "authority"
     note: Optional[str] = None
     baseline_bod: Optional[float] = None
     baseline_do: Optional[float] = None
     discharge_prevented_kld: Optional[float] = None
+    target_agency_id: Optional[int] = None
 
 # --- Routes ---
 
-@app.get("/api/standards")
+@app.get("/api/standards", dependencies=[Depends(public_policy)])
 def get_standards_config():
     """Returns official CPCB water quality standards and thresholds used for score calculation."""
     return STANDARDS
 
 @app.get("/api/seed")
-def manual_seed_trigger(db: Session = Depends(get_db)):
-    """Manual endpoint to force database seeding if running on fresh cloud host."""
+def manual_seed_trigger(
+    _admin: User = Depends(require_permission("demo:seed")),
+    db: Session = Depends(get_db),
+):
+    """Manual endpoint to trigger demo database seeding (allowed only in demo mode by admin)."""
+    if settings.env != "demo":
+        raise HTTPException(status_code=403, detail="Seeding via API is only enabled in demo mode.")
     seeded = seed_database_internal(db)
     return {
         "status": "success",
@@ -122,29 +243,39 @@ def manual_seed_trigger(db: Session = Depends(get_db)):
         "incidents_count": db.query(Incident).count()
     }
 
-@app.get("/api/rivers")
-def list_rivers(db: Session = Depends(get_db)):
-    """Lists monitored rivers and their basic properties. Auto-seeds if empty."""
-    rivers = db.query(River).all()
-    if not rivers:
-        seed_database_internal(db)
-        rivers = db.query(River).all()
-    return rivers
+@app.get("/api/rivers", dependencies=[Depends(public_policy), Depends(rate_limit_public)])
+def list_rivers(
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    db: Session = Depends(get_db),
+):
+    """Lists monitored rivers with pagination."""
+    return db.query(River).order_by(River.id.asc()).offset(offset).limit(limit).all()
 
 
-@app.get("/api/rivers/{river_id}/health")
-def get_river_health_summary(river_id: int, db: Session = Depends(get_db)):
+@app.get("/api/rivers/{river_id}/health", dependencies=[Depends(public_policy), Depends(rate_limit_public)])
+def get_river_health_summary(
+    river_id: int,
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    db: Session = Depends(get_db),
+):
     """
-    Returns latest water quality measurements, computed scores,
-    and segmented gradient for the specified river.
+    Returns paginated water quality measurements, computed scores,
+    and PRS classification for the specified river.
     """
     river = db.query(River).filter(River.id == river_id).first()
     if not river:
         raise HTTPException(status_code=404, detail="River not found")
 
-    measurements = db.query(Measurement).filter(
-        Measurement.river_id == river_id
-    ).order_by(Measurement.measured_at.desc()).all()
+    measurements = (
+        db.query(Measurement)
+        .filter(Measurement.river_id == river_id)
+        .order_by(Measurement.measured_at.desc())
+        .offset(offset)
+        .limit(limit)
+        .all()
+    )
 
     # Calculate overall average river score
     valid_scores = [m.health_score for m in measurements if m.health_score is not None]
@@ -152,6 +283,10 @@ def get_river_health_summary(river_id: int, db: Session = Depends(get_db)):
 
     from app.services.health_score import determine_band
     band, color = determine_band(avg_score)
+
+    bod_values = [m.bod_mgl for m in measurements if m.bod_mgl is not None]
+    max_bod = max(bod_values) if bod_values else None
+    prs_classification = classify_prs_priority(max_bod)
 
     stations = db.query(Station).filter(Station.river_id == river_id).all()
 
@@ -169,8 +304,10 @@ def get_river_health_summary(river_id: int, db: Session = Depends(get_db)):
             "band_color": color,
             "stations_count": len(stations),
             "measurements_count": len(measurements),
+            "methodology": "NadiRakshak Weighted Composite Estimate (Project Method)",
             "disclaimer": "Platform estimate derived from CPCB bathing criteria. Not an official municipal health advisory."
         },
+        "prs_classification": prs_classification,
         "stations": [
             {
                 "id": s.id,
@@ -202,14 +339,26 @@ def get_river_health_summary(river_id: int, db: Session = Depends(get_db)):
         ]
     }
 
-@app.get("/api/ghat-advisory")
-def get_ghat_advisory(river_id: int = Query(1), db: Session = Depends(get_db)):
+@app.get("/api/ghat-advisory", dependencies=[Depends(public_policy), Depends(rate_limit_public)])
+def get_ghat_advisory(
+    river_id: int = Query(1),
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    db: Session = Depends(get_db),
+):
     """
     Real-world citizen & pilgrim safety engine:
     Evaluates individual ghats along the river for Holy Bathing (Snan), Achamana (Ritual sip),
     and general contact safety based on CPCB Class B bathing limits.
     """
-    stations = db.query(Station).filter(Station.river_id == river_id).all()
+    stations = (
+        db.query(Station)
+        .filter(Station.river_id == river_id)
+        .order_by(Station.id.asc())
+        .offset(offset)
+        .limit(limit)
+        .all()
+    )
     
     advisories = []
     for st in stations:
@@ -274,55 +423,78 @@ def get_ghat_advisory(river_id: int = Query(1), db: Session = Depends(get_db)):
 
 
 class MeasurementBatchCreate(BaseModel):
-    measurements: List[MeasurementCreate]
+    measurements: List[dict]
+    mode: Literal["atomic", "partial"] = "atomic"
 
-@app.post("/api/measurements/batch")
-def create_measurements_batch(payload: MeasurementBatchCreate, db: Session = Depends(get_db)):
+
+@app.post("/api/measurements/batch", status_code=201, dependencies=[Depends(rate_limit_write)])
+def create_measurements_batch(
+    payload: MeasurementBatchCreate,
+    idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key"),
+    current_user: User = Depends(require_permission("measurement:bulk_upload")),
+    db: Session = Depends(get_db),
+):
     """
-    Ingests batch water quality measurements uploaded by NGOs, mobile testing vans, or citizen science labs.
-    Automatically computes health scores and sub-indexes for every reading.
+    Ingests batch water quality measurements with row-level validation,
+    atomic/partial commit mode, and Idempotency-Key support.
     """
-    created_records = []
-    for item in payload.measurements:
-        calc = calculate_river_health_score(
-            ph=item.ph,
-            do_mgl=item.do_mgl,
-            bod_mgl=item.bod_mgl,
-            turbidity_ntu=item.turbidity_ntu,
-            fecal_coliform=item.fecal_coliform,
-            cod_mgl=item.cod_mgl
+    try:
+        return ingest_measurement_rows(
+            db=db,
+            raw_rows=payload.measurements,
+            current_user=current_user,
+            mode=payload.mode,
+            idempotency_key=idempotency_key,
         )
-        measurement = Measurement(
-            river_id=item.river_id,
-            station_id=item.station_id,
-            latitude=item.latitude,
-            longitude=item.longitude,
-            ph=item.ph,
-            do_mgl=item.do_mgl,
-            bod_mgl=item.bod_mgl,
-            cod_mgl=item.cod_mgl,
-            turbidity_ntu=item.turbidity_ntu,
-            fecal_coliform=item.fecal_coliform,
-            health_score=calc["score"],
-            health_band=calc["band"],
-            completeness_pct=calc["completeness_pct"],
-            sub_scores_json=calc["sub_scores"],
-            source=item.source or "NGO Field Kit",
-            is_demo=item.is_demo
+    except BatchValidationError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={"message": "Batch validation failed in atomic mode.", "errors": exc.errors},
+        ) from exc
+
+
+@app.post("/api/measurements/batch-csv", status_code=201, dependencies=[Depends(rate_limit_write)])
+async def create_measurements_batch_csv(
+    file: UploadFile = File(...),
+    river_id: Optional[int] = Form(None),
+    mode: Literal["atomic", "partial"] = Form("atomic"),
+    idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key"),
+    current_user: User = Depends(require_permission("measurement:bulk_upload")),
+    db: Session = Depends(get_db),
+):
+    """Ingests a validated CSV file of water quality measurements."""
+    content = await file.read()
+    try:
+        csv_text = validate_csv_upload(content, filename=file.filename, content_type=file.content_type)
+    except UploadValidationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    rows = parse_csv_measurement_rows(csv_text, default_river_id=river_id)
+    if not rows:
+        raise HTTPException(status_code=422, detail="CSV contains no data rows.")
+
+    try:
+        return ingest_measurement_rows(
+            db=db,
+            raw_rows=rows,
+            current_user=current_user,
+            mode=mode,
+            idempotency_key=idempotency_key,
         )
-        db.add(measurement)
-        created_records.append(measurement)
+    except BatchValidationError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={"message": "CSV batch validation failed in atomic mode.", "errors": exc.errors},
+        ) from exc
 
-    db.commit()
-    return {
-        "success": True,
-        "count": len(created_records),
-        "message": f"Successfully ingested and scored {len(created_records)} water quality records."
-    }
-
-@app.post("/api/measurements")
-def create_measurement(payload: MeasurementCreate, db: Session = Depends(get_db)):
+@app.post("/api/measurements", status_code=201)
+def create_measurement(
+    payload: MeasurementCreate,
+    current_user: User = Depends(require_permission("measurement:create")),
+    db: Session = Depends(get_db),
+):
     """Ingests a new water quality measurement and automatically calculates health scores."""
+    now = datetime.utcnow()
     calc = calculate_river_health_score(
         ph=payload.ph,
         do_mgl=payload.do_mgl,
@@ -347,7 +519,9 @@ def create_measurement(payload: MeasurementCreate, db: Session = Depends(get_db)
         health_band=calc["band"],
         completeness_pct=calc["completeness_pct"],
         sub_scores_json=calc["sub_scores"],
-        source=payload.source,
+        source=payload.source or current_user.organization or current_user.full_name,
+        uploaded_by_id=current_user.id,
+        uploaded_at=now,
         is_demo=payload.is_demo
     )
     db.add(measurement)
@@ -355,7 +529,7 @@ def create_measurement(payload: MeasurementCreate, db: Session = Depends(get_db)
     db.refresh(measurement)
     return measurement
 
-@app.post("/api/incidents")
+@app.post("/api/incidents", status_code=201, dependencies=[Depends(rate_limit_write)])
 async def report_incident(
     river_id: int = Form(...),
     latitude: float = Form(...),
@@ -365,34 +539,43 @@ async def report_incident(
     description: Optional[str] = Form(""),
     is_in_app_capture: bool = Form(True),
     photo: Optional[UploadFile] = File(None),
-    db: Session = Depends(get_db)
+    current_user: User = Depends(require_permission("incident:create")),
+    db: Session = Depends(get_db),
 ):
     """
-    Citizen incident report submission with photo upload,
-    pHash calculation, AI image triage, and evidence scoring.
+    Citizen incident report submission with hardened photo upload (EXIF stripped,
+    stored outside web root), Hamming pHash deduplication, keyword triage, and evidence scoring.
     """
     image_url = None
     image_hash = None
     is_duplicate = False
 
     if photo:
-        content = await photo.read()
-        file_ext = os.path.splitext(photo.filename or "photo.jpg")[1]
-        saved_filename = f"{uuid.uuid4().hex}{file_ext}"
-        saved_path = os.path.join(UPLOAD_DIR, saved_filename)
-        with open(saved_path, "wb") as f:
-            f.write(content)
-        image_url = f"/uploads/{saved_filename}"
-        
-        image_hash = compute_image_phash(content)
+        raw_content = await photo.read()
+        try:
+            clean_bytes, safe_filename = validate_and_strip_image(
+                raw_content,
+                filename=photo.filename,
+                content_type=photo.content_type,
+            )
+        except UploadValidationError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        storage_key = save_upload_outside_webroot(UPLOAD_DIR, safe_filename, clean_bytes)
+        image_url = f"storage://{storage_key}"
+
+        image_hash = compute_image_phash(clean_bytes)
         if image_hash:
-            # Check for duplicates in DB within recent 48 hours
-            existing = db.query(Incident).filter(
-                Incident.image_hash == image_hash,
-                Incident.reported_at >= datetime.utcnow() - timedelta(days=2)
-            ).first()
-            if existing:
-                is_duplicate = True
+            recent_hashes = [
+                row[0]
+                for row in db.query(Incident.image_hash)
+                .filter(
+                    Incident.image_hash.isnot(None),
+                    Incident.reported_at >= datetime.utcnow() - timedelta(days=2),
+                )
+                .all()
+            ]
+            is_duplicate, _ = is_phash_duplicate(image_hash, recent_hashes)
 
     # Distance to river approx (demo uses 80m for in-bounds coords)
     distance_to_river_m = 80.0
@@ -412,7 +595,7 @@ async def report_incident(
         water_quality_anomaly=False
     )
 
-    ai_triage = classify_pollution_image_rule_mock(
+    rule_triage = classify_incident_keywords(
         image_name=photo.filename if photo else "",
         description=description or ""
     )
@@ -423,6 +606,7 @@ async def report_incident(
     )
 
     tracking_num = f"R-{datetime.utcnow().year}-{str(uuid.uuid4().int)[:5]}"
+    resp_agency_code, agency_obj = resolve_agency_for_category(db, pollution_type)
 
     incident = Incident(
         tracking_number=tracking_num,
@@ -437,25 +621,29 @@ async def report_incident(
         evidence_score=evidence_calc["evidence_score"],
         confidence=evidence_calc["confidence"],
         severity=severity,
-        ai_predicted_type=ai_triage["predicted_type"],
-        ai_confidence=ai_triage["confidence"],
+        ai_predicted_type=rule_triage["predicted_type"],
+        ai_confidence=rule_triage["confidence"],
         status=IncidentStatus.REPORTED.value,
+        responsible_agency=resp_agency_code,
+        agency_id=agency_obj.id if agency_obj is not None else None,
+        assigned_org=agency_obj.name if agency_obj is not None else resp_agency_code,
+        reporter_id=current_user.id,
         is_demo=False
     )
     db.add(incident)
     db.commit()
     db.refresh(incident)
 
-    # Add initial event
-    event = IncidentEvent(
-        incident_id=incident.id,
+    # Add initial hash-chained audit event
+    append_incident_event(
+        db=db,
+        incident_id=int(incident.id),
         from_status=None,
         to_status=IncidentStatus.REPORTED.value,
-        actor_name="Citizen Reporter",
-        actor_role="citizen",
-        note="Initial pollution report filed via Citizen App."
+        actor_name=str(current_user.full_name),
+        actor_role=str(current_user.role),
+        note="Initial pollution report filed via Citizen App.",
     )
-    db.add(event)
     db.commit()
 
     return {
@@ -463,7 +651,7 @@ async def report_incident(
         "tracking_number": incident.tracking_number,
         "incident": incident,
         "evidence_analysis": evidence_calc,
-        "ai_triage": ai_triage
+        "rule_triage": rule_triage,
     }
 
 @app.get("/api/incidents")
@@ -471,21 +659,27 @@ def list_incidents(
     river_id: Optional[int] = Query(None),
     status: Optional[str] = Query(None),
     severity: Optional[str] = Query(None),
-    db: Session = Depends(get_db)
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
-    """Authority & Citizen query for reported incidents with SLA status."""
-    query = db.query(Incident)
-    if river_id:
-        query = query.filter(Incident.river_id == river_id)
-    if status:
-        query = query.filter(Incident.status == status)
-    if severity:
-        query = query.filter(Incident.severity == severity)
-
-    incidents = query.order_by(Incident.reported_at.desc()).all()
+    """Role- and agency-scoped paginated query for reported incidents with SLA status."""
+    incidents = list_incidents_for_user(
+        db=db,
+        user=current_user,
+        river_id=river_id,
+        status_filter=status,
+        severity=severity,
+    )[offset : offset + limit]
     results = []
     for inc in incidents:
-        sla = check_sla_breach(inc.status, inc.updated_at or inc.reported_at)
+        sla = check_sla_breach(
+            inc.status,
+            inc.updated_at or inc.reported_at,
+            pollution_type=inc.pollution_type,
+            severity=inc.severity,
+        )
         results.append({
             "id": inc.id,
             "tracking_number": inc.tracking_number,
@@ -504,6 +698,8 @@ def list_incidents(
             "ai_confidence": inc.ai_confidence,
             "assigned_to": inc.assigned_to,
             "assigned_org": inc.assigned_org,
+            "responsible_agency": inc.responsible_agency,
+            "agency_id": inc.agency_id,
             "reported_at": inc.reported_at.isoformat(),
             "updated_at": inc.updated_at.isoformat() if inc.updated_at else None,
             "sla": sla,
@@ -512,11 +708,13 @@ def list_incidents(
     return results
 
 @app.get("/api/incidents/{incident_id}")
-def get_incident_detail(incident_id: int, db: Session = Depends(get_db)):
-    """Detailed incident timeline and audit events."""
-    incident = db.query(Incident).filter(Incident.id == incident_id).first()
-    if not incident:
-        raise HTTPException(status_code=404, detail="Incident not found")
+def get_incident_detail(
+    incident_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Detailed incident timeline and audit events (enforces agency/ownership scope)."""
+    incident = get_incident_for_user(db, incident_id, current_user)
 
     events = db.query(IncidentEvent).filter(
         IncidentEvent.incident_id == incident_id
@@ -549,57 +747,23 @@ def get_incident_detail(incident_id: int, db: Session = Depends(get_db)):
 def transition_incident(
     incident_id: int,
     req: IncidentTransitionRequest,
-    db: Session = Depends(get_db)
+    current_user: User = Depends(require_permission("incident:transition")),
+    db: Session = Depends(get_db),
 ):
     """
-    Enforces the lifecycle state machine for authority operations.
-    Logs event into audit history and triggers before/after impact snapshots on action.
+    Enforces the lifecycle state machine and agency/role permissions for authority operations.
     """
-    incident = db.query(Incident).filter(Incident.id == incident_id).first()
-    if not incident:
-        raise HTTPException(status_code=404, detail="Incident not found")
-
-    if not is_transition_valid(incident.status, req.target_status):
-        raise HTTPException(
-            status_code=400,
-            detail=f"Invalid transition from {incident.status} to {req.target_status}"
-        )
-
-    old_status = incident.status
-    incident.status = req.target_status
-    incident.updated_at = datetime.utcnow()
-
-    # If assigning
-    if req.target_status == IncidentStatus.ASSIGNED.value:
-        incident.assigned_to = req.actor_name
-        incident.assigned_org = "Pollution Control Board / Municipal Drain Unit"
-
-    # Audit event
-    event = IncidentEvent(
-        incident_id=incident.id,
-        from_status=old_status,
-        to_status=req.target_status,
-        actor_name=req.actor_name,
-        actor_role=req.actor_role,
-        note=req.note or f"Status updated to {req.target_status}"
+    incident, event = transition_incident_for_user(
+        db=db,
+        incident_id=incident_id,
+        user=current_user,
+        target_status=req.target_status,
+        note=req.note,
+        baseline_bod=req.baseline_bod,
+        baseline_do=req.baseline_do,
+        discharge_prevented_kld=req.discharge_prevented_kld,
+        target_agency_id=req.target_agency_id,
     )
-    db.add(event)
-
-    # Impact Snapshot creation on ACTION_TAKEN or RESOLVED
-    if req.target_status in [IncidentStatus.ACTION_TAKEN.value, IncidentStatus.RESOLVED.value]:
-        snapshot = db.query(ImpactSnapshot).filter(ImpactSnapshot.incident_id == incident.id).first()
-        if not snapshot:
-            snapshot = ImpactSnapshot(
-                incident_id=incident.id,
-                baseline_metrics={"bod_mgl": req.baseline_bod or 18.5, "do_mgl": req.baseline_do or 1.2, "reports_count": 3},
-                followup_metrics={"bod_mgl": 3.4, "do_mgl": 5.8, "reports_count": 0},
-                outcome="IMPROVED",
-                discharge_prevented_kld=req.discharge_prevented_kld or 150.0
-            )
-            db.add(snapshot)
-
-    db.commit()
-    db.refresh(incident)
 
     return {
         "success": True,
@@ -608,14 +772,19 @@ def transition_incident(
         "event_id": event.id
     }
 
-@app.get("/api/hotspots")
-def get_hotspots(river_id: Optional[int] = Query(None), db: Session = Depends(get_db)):
+@app.get("/api/hotspots", dependencies=[Depends(public_policy), Depends(rate_limit_public)])
+def get_hotspots(
+    river_id: Optional[int] = Query(None),
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    db: Session = Depends(get_db),
+):
     """Computes dynamic spatial DBSCAN hotspot clusters of verified/active incidents."""
     query = db.query(Incident)
     if river_id:
         query = query.filter(Incident.river_id == river_id)
     
-    incidents = query.all()
+    incidents = query.order_by(Incident.reported_at.desc()).limit(500).all()
     inc_dicts = [
         {
             "id": i.id,
@@ -627,12 +796,13 @@ def get_hotspots(river_id: Optional[int] = Query(None), db: Session = Depends(ge
     ]
 
     clusters = detect_hotspots(inc_dicts, eps_km=1.5, min_samples=2)
+    paged = clusters[offset : offset + limit]
     return {
         "count": len(clusters),
-        "clusters": clusters
+        "clusters": paged
     }
 
-@app.get("/api/impact/summary")
+@app.get("/api/impact/summary", dependencies=[Depends(public_policy)])
 def get_impact_summary(river_id: Optional[int] = Query(None), db: Session = Depends(get_db)):
     """Key metric summary for judges and municipal impact tracking."""
     rivers_count = db.query(River).count()
@@ -663,7 +833,7 @@ def get_impact_summary(river_id: Optional[int] = Query(None), db: Session = Depe
         "disclaimer": "Discharge stopped and downstream population are estimates based on standard drain outfall and ward census proxies."
     }
 
-@app.get("/api/satellite/gap-filling")
+@app.get("/api/satellite/gap-filling", dependencies=[Depends(public_policy)])
 def get_satellite_gap_filling(river_id: int = Query(1), db: Session = Depends(get_db)):
     """
     Simulates Sentinel-2 MSI (MultiSpectral Instrument) optical band analysis (B03-Green, B04-Red, B08-NIR)
@@ -726,7 +896,7 @@ def get_satellite_gap_filling(river_id: int = Query(1), db: Session = Depends(ge
         "segments": segments
     }
 
-@app.get("/api/incidents/track/{tracking_number}")
+@app.get("/api/incidents/track/{tracking_number}", dependencies=[Depends(public_policy)])
 def track_incident_by_number(tracking_number: str, db: Session = Depends(get_db)):
     """
     Public citizen incident tracking lookup endpoint.
@@ -751,47 +921,52 @@ def track_incident_by_number(tracking_number: str, db: Session = Depends(get_db)
 
     sla = check_sla_breach(incident.status, incident.updated_at or incident.reported_at)
 
+    baseline_bod = (snapshot.baseline_metrics or {}).get("bod_mgl") if snapshot else None
+    current_bod = (snapshot.followup_metrics or {}).get("bod_mgl") if snapshot else None
+    bod_reduction_pct = (
+        round(((baseline_bod - current_bod) / baseline_bod) * 100.0, 1)
+        if baseline_bod and current_bod is not None and baseline_bod > 0
+        else None
+    )
+
     return {
         "found": True,
         "incident": {
-            "id": incident.id,
             "tracking_number": incident.tracking_number,
             "river_id": incident.river_id,
             "location_name": incident.location_name,
-            "latitude": incident.latitude,
-            "longitude": incident.longitude,
             "pollution_type": incident.pollution_type,
-            "description": incident.description,
-            "image_url": incident.image_url,
             "severity": incident.severity,
             "status": incident.status,
-            "assigned_to": incident.assigned_to or "Unassigned (In Triage)",
             "assigned_org": incident.assigned_org or "State Pollution Control Board",
             "reported_at": incident.reported_at.isoformat(),
             "updated_at": incident.updated_at.isoformat() if incident.updated_at else incident.reported_at.isoformat(),
-            "sla": sla
+            "sla": sla,
+            "is_demo": incident.is_demo,
         },
         "timeline": [
             {
                 "id": e.id,
                 "from_status": e.from_status,
                 "to_status": e.to_status,
-                "actor_name": e.actor_name,
                 "actor_role": e.actor_role,
-                "note": e.note,
-                "created_at": e.created_at.isoformat()
+                "created_at": e.created_at.isoformat(),
             } for e in events
         ],
         "remediation_snapshot": {
-            "baseline_bod": snapshot.baseline_bod if snapshot else None,
-            "current_bod": snapshot.current_bod if snapshot else None,
-            "bod_reduction_pct": snapshot.bod_reduction_pct if snapshot else None,
-            "discharge_prevented_kld": snapshot.discharge_prevented_kld if snapshot else None
-        } if snapshot else None
+            "baseline_bod": baseline_bod,
+            "current_bod": current_bod,
+            "bod_reduction_pct": bod_reduction_pct,
+            "discharge_prevented_kld": snapshot.discharge_prevented_kld if snapshot else None,
+        } if snapshot else None,
     }
 
-@app.get("/api/drains")
-def list_drains_and_stps(river_id: Optional[int] = Query(None)):
+@app.get("/api/drains", dependencies=[Depends(public_policy), Depends(rate_limit_public)])
+def list_drains_and_stps(
+    river_id: Optional[int] = Query(None),
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+):
     """
     Returns mapped major inflow drains, industrial outfalls, and Sewage Treatment Plants (STPs)
     with capacity, current discharge in MLD, and treatment status.
@@ -914,11 +1089,10 @@ def list_drains_and_stps(river_id: Optional[int] = Query(None)):
         }
     ]
 
-    if river_id:
-        return [d for d in all_drains if d["river_id"] == river_id]
-    return all_drains
+    filtered = [d for d in all_drains if d["river_id"] == river_id] if river_id else all_drains
+    return filtered[offset : offset + limit]
 
-@app.get("/api/timeline")
+@app.get("/api/timeline", dependencies=[Depends(public_policy)])
 def get_timeline(river_id: int, db: Session = Depends(get_db)):
     """Historical monthly river health score trends and milestones."""
     months = ["Oct 2025", "Nov 2025", "Dec 2025", "Jan 2026", "Feb 2026", "Mar 2026"]
@@ -935,5 +1109,106 @@ def get_timeline(river_id: int, db: Session = Depends(get_db)):
             {"date": "Feb 2026", "title": "Industrial Effluent Interceptor Commissioned", "impact": "+12 score"}
         ]
     }
+
+
+@app.get("/api/incidents/{incident_id}/audit/verify")
+def verify_single_incident_audit(
+    incident_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Verify the SHA-256 hash chain for a single incident."""
+    get_incident_for_user(db, incident_id, current_user)
+    return verify_incident_chain(db, incident_id)
+
+
+@app.get("/api/admin/audit/verify-all")
+def verify_all_incident_audits(
+    _admin: User = Depends(require_permission("admin:users")),
+    db: Session = Depends(get_db),
+):
+    """Verify SHA-256 audit hash chains across all incidents (admin only)."""
+    return verify_all_chains(db)
+
+
+@app.get("/api/prs/classify", dependencies=[Depends(public_policy)])
+def classify_bod_prs(bod_mgl: Optional[float] = Query(None)):
+    """Classify a BOD (mg/L) reading into CPCB Polluted River Stretch priority class."""
+    return classify_prs_priority(bod_mgl)
+
+
+@app.get("/api/prs/stretches", dependencies=[Depends(public_policy), Depends(rate_limit_public)])
+def list_prs_stretches(
+    state: Optional[str] = Query(None),
+    trend: Optional[str] = Query(None),
+    priority_class: Optional[str] = Query(None),
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    db: Session = Depends(get_db),
+):
+    """List loaded CPCB 2025 polluted river stretches with 2018-2025 trend status."""
+    query = db.query(PollutedRiverStretch)
+    if state:
+        query = query.filter(PollutedRiverStretch.state.ilike(f"%{state}%"))
+    if trend:
+        query = query.filter(PollutedRiverStretch.trend_2018_2025 == trend)
+    if priority_class:
+        query = query.filter(PollutedRiverStretch.published_priority_class == priority_class.upper())
+
+    total = query.count()
+    rows = query.order_by(PollutedRiverStretch.state.asc(), PollutedRiverStretch.id.asc()).offset(offset).limit(limit).all()
+    return {
+        "count": total,
+        "stretches": [
+            {
+                "id": r.id,
+                "state": r.state,
+                "river_name": r.river_name,
+                "stretch_name": r.stretch_name,
+                "max_bod_mgl": r.max_bod_mgl,
+                "published_priority_class": r.published_priority_class,
+                "computed_priority_class": r.computed_priority_class,
+                "trend_2018_2025": r.trend_2018_2025,
+                "parse_status": r.parse_status,
+                "source_report": r.source_report,
+            }
+            for r in rows
+        ],
+    }
+
+
+@app.get("/api/prs/trends", dependencies=[Depends(public_policy)])
+def get_prs_trends_summary(db: Session = Depends(get_db)):
+    """Aggregate 2018-2025 polluted river stretch trend counts."""
+    rows = db.query(PollutedRiverStretch).all()
+    counts: dict[str, int] = {
+        "delisted": 0,
+        "improved": 0,
+        "unchanged": 0,
+        "worse": 0,
+        "newly_identified": 0,
+        "unknown": 0,
+    }
+    for r in rows:
+        key = r.trend_2018_2025 if r.trend_2018_2025 in counts else "unknown"
+        counts[key] += 1
+    return {
+        "total_stretches": len(rows),
+        "trend_counts": counts,
+        "source": "CPCB Polluted River Stretches for Restoration of Water Quality (September 2025)",
+    }
+
+
+@app.post("/api/admin/prs/load-cpcb-2025")
+def admin_load_cpcb_2025(
+    _admin: User = Depends(require_permission("admin:standards")),
+    db: Session = Depends(get_db),
+):
+    """Parse and load the CPCB September 2025 PDF into polluted_river_stretches (admin only)."""
+    try:
+        summary = load_cpcb_stretches_into_db(db)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return {"success": True, **summary}
 
 
