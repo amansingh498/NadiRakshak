@@ -1,6 +1,22 @@
-version: '3.8'
-
 services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: nadirakshak-postgres
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-nadiuser}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-change_me_local_dev}
+      - POSTGRES_DB=${POSTGRES_DB:-nadirakshak}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nadiuser} -d ${POSTGRES_DB:-nadirakshak}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
   backend:
     build:
       context: ./backend
@@ -9,13 +25,23 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql://nadiuser:nadipassword@postgres:5432/nadirakshak
+      - ENV=${ENV:-demo}
+      - AUTO_SEED_DEMO=${AUTO_SEED_DEMO:-true}
+      - COOKIE_SECURE=${COOKIE_SECURE:-false}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-local-docker-compose-dev-secret-key-32-chars}
+      - DATABASE_URL=postgresql+psycopg://${POSTGRES_USER:-nadiuser}:${POSTGRES_PASSWORD:-change_me_local_dev}@postgres:5432/${POSTGRES_DB:-nadirakshak}
       - PYTHONUNBUFFERED=1
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
     depends_on:
       postgres:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/ready || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     volumes:
-      - ./backend/uploads:/app/uploads
+      - upload_data:/app/var/uploads
     restart: unless-stopped
 
   frontend:
@@ -24,28 +50,31 @@ services:
       dockerfile: Dockerfile
     container_name: nadirakshak-frontend
     ports:
-      - "3000:80"
+      - "3000:8080"
     depends_on:
-      - backend
-    restart: unless-stopped
-
-  postgres:
-    image: postgres:15-alpine
-    container_name: nadirakshak-postgres
-    environment:
-      - POSTGRES_USER=nadiuser
-      - POSTGRES_PASSWORD=nadipassword
-      - POSTGRES_DB=nadirakshak
-    ports:
-      - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
+      backend:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nadiuser -d nadirakshak"]
-      interval: 5s
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8080/ || exit 1"]
+      interval: 10s
       timeout: 5s
       retries: 5
     restart: unless-stopped
 
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.52.0-noble
+    profiles: ["e2e"]
+    working_dir: /e2e
+    volumes:
+      - ./frontend:/e2e
+    environment:
+      - PLAYWRIGHT_BASE_URL=http://frontend:8080
+      - PLAYWRIGHT_API_URL=http://backend:8000
+    depends_on:
+      frontend:
+        condition: service_healthy
+    command: sh -c "npm ci && npx playwright test"
+
 volumes:
   pgdata:
+  upload_data:
