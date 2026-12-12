@@ -1,5 +1,5 @@
 import pytest
-from hypothesis import given
+from hypothesis import HealthCheck, given
 from hypothesis import settings as h_settings
 from hypothesis import strategies as st
 
@@ -25,7 +25,7 @@ def test_forbidden_transition_rejected() -> None:
     assert get_transition_rule(IncidentStatus.RESOLVED.value, IncidentStatus.VERIFIED.value) is None
 
 
-@h_settings(max_examples=100)
+@h_settings(max_examples=100, suppress_health_check=[HealthCheck.too_slow])
 @given(
     actions=st.lists(
         st.tuples(

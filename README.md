@@ -86,18 +86,32 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 cd frontend
 npm install
-npm run generate:api   # Regenerate typed client from backend OpenAPI schema
 npm run lint
 npm run typecheck
 npm run test:coverage
+npm run build
 npm run dev
 ```
 
 ### Key Features
-- **CPCB Water-Quality & PRS Engine**: Class B bathing index scoring (`DO`, `BOD`, `Fecal Coliform`, `pH`) and Priority Class I-V Polluted River Stretches classification with Sep 2025 CPCB PDF ingestion (`data/`).
+- **CPCB Water-Quality & PRS Engine**: Class B bathing index scoring (`DO`, `BOD`, `Fecal Coliform`, `pH`) and Priority Class I-V Polluted River Stretches classification with Sep 2025 CPCB PDF parser + pre-parsed [cpcb_2025_stretches.json](data/cpcb_2025_stretches.json) snapshot.
 - **Role-Based Incident Accountability**: 8-stage state machine (`REPORTED` to `POST_RESOLUTION_CHECK`), SLA escalation, agency-scoped queues, and DBSCAN hotspot clustering.
-- **Security & Auditability**: Argon2id passwords, Google Sign-In (`GOOGLE_CLIENT_ID` via OpenID Connect ID token verification), 15m JWT + httpOnly refresh rotation, EXIF-stripped uploads outside web root, and SHA-256 hash-chained audit logs.
-- **Public & Bilingual Experience**: Live river map, CPCB 2018-2025 trend view, public complaint tracker, and English/Hindi (`EN`/`HI`) ghat safety advisories.
+- **Security & Auditability**: Argon2id passwords, free Google Identity Services Sign-In/Sign-Up (`GOOGLE_CLIENT_ID` via OIDC ID token verification), 15m JWT + httpOnly refresh rotation, EXIF-stripped uploads outside web root, and SHA-256 hash-chained audit logs.
+- **Public & Bilingual Experience**: Live river map, CPCB 2018-2025 trend view, public complaint tracker, cloud backend wake-up status banner, and English/Hindi (`EN`/`HI`) ghat safety advisories.
+
+---
+
+## Google Sign-In & Cloud Deployment
+
+### Google Identity Services (Free OIDC, Optional)
+1. Create an OAuth 2.0 **Web application** Client ID in Google Cloud Console (only `openid`, `email`, and `profile` scopes are needed — no billing required).
+2. Add your frontend origins (`http://localhost:3000` and your deployed origin) under **Authorized JavaScript origins**.
+3. Set `GOOGLE_CLIENT_ID` in `backend/.env` (or Render Environment Variables). `VITE_GOOGLE_CLIENT_ID` in `frontend/.env.local` is optional because the UI also discovers the configured client ID from `GET /api/auth/providers`.
+
+### Render + Vercel Deployment
+- **Render Web Service** ([render.yaml](render.yaml)): Root Directory `backend`, Build Command `pip install -r requirements.txt`, Start Command `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
+  - Pre-parsed [cpcb_2025_stretches.json](data/cpcb_2025_stretches.json) and lazy ML/PDF imports keep startup RAM well within Render Free's 512 MB cap (`ENV=demo`, `ALLOW_SQLITE=true`, `AUTO_SEED_DEMO=true`, `COOKIE_SECURE=true`, `DATABASE_URL=sqlite:///./nadirakshak_demo.db` or PostgreSQL).
+- **Vercel Frontend** ([frontend/vercel.json](frontend/vercel.json)): Proxies `/api/*` and `/uploads/*` to the Render backend and surfaces a live server wake-up banner while free-tier instances cold-start.
 
 ---
 
@@ -107,8 +121,8 @@ See [docs/RESULTS.md](docs/RESULTS.md) for reproduction commands and full detail
 
 | Metric | Measured Result |
 |---|---|
-| Backend Test Suite | 104 passed, 0 failed (`86.75%` overall coverage; auth/state/audit modules `>= 90%`) |
-| Frontend Test Suite | 14 passed, 0 failed (`74.24%` statements/lines coverage) |
+| Backend Test Suite | 106 passed, 0 failed (`86.26%` overall coverage; routers/audit/lifecycle `>= 91%`) |
+| Frontend Test Suite | 15 passed, 0 failed (`74.69%` statements/lines coverage) + Playwright E2E/axe WCAG check (`1 passed`) |
 | CPCB Sep 2025 PDF Stretches Parsed | 292 stretches extracted (`70` matched to 2024 station max BOD; `222` marked `UNPARSED`) |
 | PRS Classifier (Controlled Boundary & Known Stretches) | 17 / 17 (`100.0%`) agreement |
 | Audit Tamper Detection | 15 / 15 (`100%`) injected edits, deletes, and reorders detected |
