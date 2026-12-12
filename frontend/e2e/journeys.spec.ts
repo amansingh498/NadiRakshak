@@ -13,8 +13,8 @@ test.describe('NadiRakshak End-to-End Journeys & Accessibility', () => {
     const a11yHome = await new AxeBuilder({ page }).analyze();
     expect(a11yHome.violations.filter((v) => v.impact === 'critical')).toEqual([]);
 
-    await page.getByRole('button', { name: /Sign In/i }).click();
-    await page.getByRole('button', { name: /Register/i }).click();
+    await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+    await page.getByRole('button', { name: 'Register', exact: true }).click();
 
     const uniqueEmail = `citizen_${Date.now()}@e2e.local`;
     await page.getByLabel(/Full Name/i).fill('E2E Citizen');
@@ -24,28 +24,29 @@ test.describe('NadiRakshak End-to-End Journeys & Accessibility', () => {
     await expect(page.getByRole('status')).toContainText(/Registration complete/i);
 
     // (e) Citizen logs in and cannot see/open Authority dashboard
-    await page.getByRole('button', { name: /^Sign In$/i }).click();
+    await page.locator('#main-content').getByRole('button', { name: /^Sign In$/i }).click();
     await page.getByLabel(/Email/i).fill(uniqueEmail);
     await page.getByLabel(/Password/i).fill('StrongPass123!');
     await page.locator('form button[type="submit"]').click();
+    await expect(page.getByRole('button', { name: /Sign Out/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /Authority/i })).toHaveCount(0);
 
     // Submit report as citizen
-    await page.getByRole('button', { name: /Report/i }).click();
+    await page.getByRole('button', { name: 'Report', exact: true }).click();
     await page.locator('form button[type="submit"]').click();
     const trackBanner = page.locator('text=/R-\\d{4}-\\d+/').first();
     await expect(trackBanner).toBeVisible();
     const trackingNumber = (await trackBanner.innerText()).trim();
 
     // (b) Officer logs in (demo SPCB officer) and verifies incident
-    await page.getByRole('button', { name: /Sign Out/i }).click();
-    await page.getByRole('button', { name: /Sign In/i }).click();
+    await page.getByRole('button', { name: 'Sign Out', exact: true }).click();
+    await page.getByRole('button', { name: 'Sign In', exact: true }).click();
     await page.getByLabel(/Email/i).fill('officer@demo.nadirakshak.in');
     await page.getByLabel(/Password/i).fill('DemoPass123!');
     await page.locator('form button[type="submit"]').click();
 
-    await expect(page.getByRole('button', { name: /Authority/i })).toBeVisible();
-    await page.getByRole('button', { name: /Authority/i }).click();
+    await expect(page.getByRole('button', { name: 'Authority', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Authority', exact: true }).click();
     const a11yAuth = await new AxeBuilder({ page }).analyze();
     expect(a11yAuth.violations.filter((v) => v.impact === 'critical')).toEqual([]);
 

@@ -230,7 +230,7 @@ export const AdminUsersAgenciesView: React.FC = () => {
         >
           <input className="input-field" style={{ maxWidth: '220px' }} placeholder="Agency Name" required value={agName} onChange={(e) => setAgName(e.target.value)} />
           <input className="input-field" style={{ maxWidth: '140px' }} placeholder="Code" required value={agCode} onChange={(e) => setAgCode(e.target.value)} />
-          <select className="input-field" style={{ maxWidth: '150px' }} value={agType} onChange={(e) => setAgType(e.target.value as 'ULB' | 'SPCB' | 'JAL_BOARD' | 'DGC')}>
+          <select aria-label="Agency Type" className="input-field" style={{ maxWidth: '150px' }} value={agType} onChange={(e) => setAgType(e.target.value as 'ULB' | 'SPCB' | 'JAL_BOARD' | 'DGC')}>
             <option value="SPCB">SPCB</option>
             <option value="ULB">ULB</option>
             <option value="JAL_BOARD">JAL_BOARD</option>

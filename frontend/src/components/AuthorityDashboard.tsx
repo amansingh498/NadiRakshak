@@ -193,6 +193,7 @@ export const AuthorityDashboard: React.FC<AuthorityDashboardProps> = ({
           {/* Filter Bar */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             <select
+              aria-label="Filter incidents by status"
               value={statusFilter}
               onChange={e => setStatusFilter(e.target.value)}
               className="input-field"
@@ -208,6 +209,7 @@ export const AuthorityDashboard: React.FC<AuthorityDashboardProps> = ({
             </select>
 
             <select
+              aria-label="Filter incidents by severity"
               value={severityFilter}
               onChange={e => setSeverityFilter(e.target.value)}
               className="input-field"

@@ -208,6 +208,7 @@ export const RiverHealthMap: React.FC<MapViewProps> = ({
             </div>
 
             <select
+              aria-label="Select River Basin"
               value={selectedRiverId}
               onChange={e => onSelectRiver(Number(e.target.value))}
               className="input-field"
