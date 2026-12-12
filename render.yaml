@@ -10,5 +10,19 @@ services:
     envVars:
       - key: PYTHONUNBUFFERED
         value: "1"
+      - key: ENV
+        value: "demo"
+      - key: ALLOW_SQLITE
+        value: "true"
+      - key: AUTO_SEED_DEMO
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        value: "sqlite:///./nadirakshak_demo.db"
+      - key: CORS_ORIGINS
+        value: '["https://nadi-rakshak-ruby.vercel.app","http://localhost:3000"]'
+      - key: JWT_SECRET_KEY
+        generateValue: true
       - key: GOOGLE_CLIENT_ID
         sync: false

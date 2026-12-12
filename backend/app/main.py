@@ -12,7 +12,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.db import SessionLocal, get_db
+from app.db import SessionLocal, get_db, init_db
 from app.middleware import (
     RequestIDAndLoggingMiddleware,
     RequestSizeLimitMiddleware,
@@ -150,6 +150,8 @@ from app.services.seeder import seed_database_internal
 @app.on_event("startup")
 def on_startup():
     if settings.env == "demo" and settings.auto_seed_demo:
+        if settings.database_url.startswith("sqlite"):
+            init_db()
         db = SessionLocal()
         try:
             seed_database_internal(db)
