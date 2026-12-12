@@ -19,6 +19,9 @@
   "/api/admin/users/{user_id}": [
     "patch"
   ],
+  "/api/auth/google": [
+    "post"
+  ],
   "/api/auth/login": [
     "post"
   ],
@@ -26,6 +29,9 @@
     "post"
   ],
   "/api/auth/me": [
+    "get"
+  ],
+  "/api/auth/providers": [
     "get"
   ],
   "/api/auth/refresh": [

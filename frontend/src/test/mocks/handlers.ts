@@ -1,6 +1,12 @@
 import { http, HttpResponse } from 'msw';
 
 export const handlers = [
+  http.get('/api/auth/providers', () => {
+    return HttpResponse.json({
+      google_enabled: false,
+      google_client_id: null,
+    });
+  }),
   http.post('/api/auth/refresh', () => {
     return HttpResponse.json({ detail: 'Missing refresh token.' }, { status: 401 });
   }),

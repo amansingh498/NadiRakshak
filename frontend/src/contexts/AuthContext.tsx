@@ -7,6 +7,7 @@ export interface AuthUser {
   email: string;
   full_name: string;
   role: UserRole;
+  auth_provider?: string;
   organization?: string | null;
   agency_id?: number | null;
   is_active: boolean;
@@ -22,11 +23,25 @@ interface RegisterPayload {
   account_type: 'citizen' | 'data_contributor';
 }
 
+interface GoogleLoginOptions {
+  account_type?: 'citizen' | 'data_contributor';
+  organization?: string;
+}
+
+interface GoogleLoginResult {
+  pendingApproval: boolean;
+  user: AuthUser;
+}
+
 interface AuthContextValue {
   user: AuthUser | null;
   accessToken: string | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  loginWithGoogle: (
+    idToken: string,
+    options?: GoogleLoginOptions
+  ) => Promise<GoogleLoginResult>;
   register: (payload: RegisterPayload) => Promise<AuthUser>;
   logout: () => Promise<void>;
   refreshSession: () => Promise<string | null>;
@@ -96,6 +111,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [updateToken]
   );
 
+  const loginWithGoogle = useCallback(
+    async (idToken: string, options: GoogleLoginOptions = {}): Promise<GoogleLoginResult> => {
+      const res = await fetch('/api/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          id_token: idToken,
+          account_type: options.account_type ?? 'citizen',
+          organization: options.organization,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.detail || 'Google authentication failed.');
+      }
+      if (data.pending_approval) {
+        return { pendingApproval: true, user: data.user as AuthUser };
+      }
+      setUser(data.user);
+      updateToken(data.access_token);
+      return { pendingApproval: false, user: data.user as AuthUser };
+    },
+    [updateToken]
+  );
+
   const register = useCallback(async (payload: RegisterPayload): Promise<AuthUser> => {
     const res = await fetch('/api/auth/register', {
       method: 'POST',
@@ -142,7 +183,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   return (
     <AuthContext.Provider
-      value={{ user, accessToken, isLoading, login, register, logout, refreshSession, authFetch }}
+      value={{
+        user,
+        accessToken,
+        isLoading,
+        login,
+        loginWithGoogle,
+        register,
+        logout,
+        refreshSession,
+        authFetch,
+      }}
     >
       {children}
     </AuthContext.Provider>

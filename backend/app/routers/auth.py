@@ -17,6 +17,7 @@ from app.services.auth import (
     revoke_refresh_token,
     rotate_refresh_token,
     validate_password_policy,
+    verify_google_id_token,
     verify_password,
 )
 from app.services.rate_limit import login_rate_limiter
@@ -37,6 +38,12 @@ class RegisterRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: str
     password: str
+
+
+class GoogleAuthRequest(BaseModel):
+    id_token: str = Field(..., min_length=10)
+    account_type: Literal["citizen", "data_contributor"] = "citizen"
+    organization: Optional[str] = Field(None, max_length=150)
 
 
 class AdminUserCreateRequest(BaseModel):
@@ -67,6 +74,7 @@ def _serialize_user(user: User) -> dict[str, Any]:
         "email": user.email,
         "full_name": user.full_name,
         "role": user.role,
+        "auth_provider": getattr(user, "auth_provider", "local"),
         "organization": user.organization,
         "agency_id": user.agency_id,
         "is_active": user.is_active,
@@ -154,7 +162,8 @@ def login_user(
         )
 
     user = db.query(User).filter(User.email == normalized_email).first()
-    if user is None or not verify_password(payload.password, str(user.hashed_password)):
+    hashed_pw = str(user.hashed_password) if user is not None and user.hashed_password else None
+    if user is None or not verify_password(payload.password, hashed_pw):
         backoff = login_rate_limiter.record_failure(rate_key)
         headers = {"Retry-After": str(backoff)} if backoff > 0 else None
         raise HTTPException(
@@ -177,6 +186,114 @@ def login_user(
     _set_refresh_cookie(response, raw_refresh)
 
     return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "user": _serialize_user(user),
+    }
+
+
+@router.get("/auth/providers", dependencies=[Depends(public_policy)])
+def list_auth_providers() -> dict[str, Any]:
+    """Return configured third-party sign-in providers for the frontend."""
+    settings = get_settings()
+    client_id = settings.google_client_id.strip()
+    return {
+        "google_enabled": bool(client_id),
+        "google_client_id": client_id or None,
+    }
+
+
+@router.post("/auth/google", dependencies=[Depends(public_policy)])
+def google_sign_in(
+    payload: GoogleAuthRequest,
+    request: Request,
+    response: Response,
+    db: Annotated[Session, Depends(get_db)],
+) -> dict[str, Any]:
+    """Sign up or sign in using a verified Google Identity Services ID token."""
+    settings = get_settings()
+    client_id = settings.google_client_id.strip()
+    if not client_id:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Google Sign-In is not configured on this server (set GOOGLE_CLIENT_ID).",
+        )
+
+    client_host = request.client.host if request.client else "unknown"
+    rate_key = f"google:{client_host}"
+    retry_after = login_rate_limiter.check_allowed(rate_key)
+    if retry_after > 0:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many authentication attempts. Try again later.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+    try:
+        claims = verify_google_id_token(payload.id_token, client_id)
+    except InvalidTokenError as exc:
+        backoff = login_rate_limiter.record_failure(rate_key)
+        headers = {"Retry-After": str(backoff)} if backoff > 0 else None
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=str(exc),
+            headers=headers,
+        ) from exc
+
+    login_rate_limiter.reset(rate_key)
+    google_sub = str(claims["sub"]).strip()
+    normalized_email = str(claims["email"]).strip().lower()
+    display_name = str(claims.get("name") or normalized_email.split("@")[0]).strip()[:150]
+
+    user = db.query(User).filter(User.google_sub == google_sub).first()
+    if user is None:
+        user = db.query(User).filter(User.email == normalized_email).first()
+        if user is not None:
+            existing_sub = str(user.google_sub) if user.google_sub else None
+            if existing_sub and existing_sub != google_sub:
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="Email is already linked to a different Google account.",
+                )
+            setattr(user, "google_sub", google_sub)
+            db.commit()
+            db.refresh(user)
+        else:
+            is_approved = payload.account_type == UserRole.CITIZEN.value
+            user = User(
+                email=normalized_email,
+                full_name=display_name,
+                hashed_password=None,
+                auth_provider="google",
+                google_sub=google_sub,
+                role=payload.account_type,
+                organization=payload.organization,
+                is_active=True,
+                is_approved=is_approved,
+                is_demo=False,
+            )
+            db.add(user)
+            db.commit()
+            db.refresh(user)
+            if not user.is_approved:
+                return {
+                    "pending_approval": True,
+                    "user": _serialize_user(user),
+                }
+
+    if not user.is_active:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account is disabled.")
+    if not user.is_approved:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Contributor account is pending administrator approval.",
+        )
+
+    access_token = create_access_token(user)
+    raw_refresh, _ = issue_refresh_token(db, user)
+    _set_refresh_cookie(response, raw_refresh)
+    return {
+        "pending_approval": False,
         "access_token": access_token,
         "token_type": "bearer",
         "user": _serialize_user(user),

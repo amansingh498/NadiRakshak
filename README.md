@@ -96,7 +96,7 @@ npm run dev
 ### Key Features
 - **CPCB Water-Quality & PRS Engine**: Class B bathing index scoring (`DO`, `BOD`, `Fecal Coliform`, `pH`) and Priority Class I-V Polluted River Stretches classification with Sep 2025 CPCB PDF ingestion (`data/`).
 - **Role-Based Incident Accountability**: 8-stage state machine (`REPORTED` to `POST_RESOLUTION_CHECK`), SLA escalation, agency-scoped queues, and DBSCAN hotspot clustering.
-- **Security & Auditability**: Argon2id passwords, 15m JWT + httpOnly refresh rotation, EXIF-stripped uploads outside web root, and SHA-256 hash-chained audit logs.
+- **Security & Auditability**: Argon2id passwords, Google Sign-In (`GOOGLE_CLIENT_ID` via OpenID Connect ID token verification), 15m JWT + httpOnly refresh rotation, EXIF-stripped uploads outside web root, and SHA-256 hash-chained audit logs.
 - **Public & Bilingual Experience**: Live river map, CPCB 2018-2025 trend view, public complaint tracker, and English/Hindi (`EN`/`HI`) ghat safety advisories.
 
 ---

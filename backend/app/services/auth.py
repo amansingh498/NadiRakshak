@@ -3,12 +3,15 @@ import re
 import secrets
 import uuid
 from datetime import datetime, timedelta, timezone
-from typing import Any
+from functools import lru_cache
+from typing import Any, Optional
 
 import jwt
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError
+from argon2.exceptions import InvalidHashError, VerifyMismatchError
+from jwt import PyJWKClient
 from jwt.exceptions import InvalidTokenError as PyJWTInvalidTokenError
+from jwt.exceptions import PyJWKClientError
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -46,12 +49,47 @@ def hash_password(password: str) -> str:
     return _ph.hash(password)
 
 
-def verify_password(password: str, hashed_password: str) -> bool:
+def verify_password(password: str, hashed_password: Optional[str]) -> bool:
     """Verify a plaintext password against an Argon2id hash."""
+    if not hashed_password:
+        return False
     try:
         return _ph.verify(hashed_password, password)
-    except VerifyMismatchError:
+    except (VerifyMismatchError, InvalidHashError):
         return False
+
+
+GOOGLE_CERTS_URL = "https://www.googleapis.com/oauth2/v3/certs"
+GOOGLE_ISSUERS = ["https://accounts.google.com", "accounts.google.com"]
+
+
+@lru_cache(maxsize=1)
+def _get_google_jwks_client() -> PyJWKClient:
+    """Return a cached JWKS client for Google OpenID Connect certificates."""
+    return PyJWKClient(GOOGLE_CERTS_URL, cache_keys=True)
+
+
+def verify_google_id_token(id_token: str, client_id: str) -> dict[str, Any]:
+    """Verify a Google Identity Services ID token against Google's JWKS keys."""
+    if not client_id:
+        raise InvalidTokenError("Google OAuth client ID is not configured.")
+    try:
+        signing_key = _get_google_jwks_client().get_signing_key_from_jwt(id_token)
+        claims = jwt.decode(
+            id_token,
+            signing_key.key,
+            algorithms=["RS256"],
+            audience=client_id,
+            issuer=GOOGLE_ISSUERS,
+        )
+    except (PyJWTInvalidTokenError, PyJWKClientError) as exc:
+        raise InvalidTokenError("Invalid or expired Google ID token.") from exc
+
+    if claims.get("email_verified") is not True:
+        raise InvalidTokenError("Google account email is not verified.")
+    if not claims.get("sub") or not claims.get("email"):
+        raise InvalidTokenError("Google ID token missing required identity claims.")
+    return claims
 
 
 def create_access_token(user: User) -> str:

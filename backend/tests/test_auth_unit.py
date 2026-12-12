@@ -17,6 +17,7 @@ from app.services.auth import (
     issue_refresh_token,
     rotate_refresh_token,
     validate_password_policy,
+    verify_google_id_token,
     verify_password,
 )
 
@@ -110,3 +111,60 @@ def test_permission_map_boundaries() -> None:
         "supervisor",
         "admin",
     }
+
+
+def test_verify_google_id_token_rs256_and_validation(monkeypatch: pytest.MonkeyPatch) -> None:
+    from types import SimpleNamespace
+
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    public_key = private_key.public_key()
+
+    class _FakeJWKClient:
+        def get_signing_key_from_jwt(self, _token: str) -> SimpleNamespace:
+            return SimpleNamespace(key=public_key)
+
+    monkeypatch.setattr("app.services.auth._get_google_jwks_client", lambda: _FakeJWKClient())
+
+    now = datetime.now(timezone.utc)
+    valid_token = jwt.encode(
+        {
+            "sub": "google-sub-12345",
+            "email": "River.Citizen@gmail.com",
+            "email_verified": True,
+            "name": "River Citizen",
+            "aud": "test-google-client-id.apps.googleusercontent.com",
+            "iss": "https://accounts.google.com",
+            "iat": int(now.timestamp()),
+            "exp": int((now + timedelta(minutes=10)).timestamp()),
+        },
+        private_key,
+        algorithm="RS256",
+    )
+
+    claims = verify_google_id_token(valid_token, "test-google-client-id.apps.googleusercontent.com")
+    assert claims["sub"] == "google-sub-12345"
+    assert claims["email"] == "River.Citizen@gmail.com"
+
+    # Wrong audience must be rejected
+    with pytest.raises(InvalidTokenError):
+        verify_google_id_token(valid_token, "wrong-client-id")
+
+    # Unverified email must be rejected
+    unverified_token = jwt.encode(
+        {
+            "sub": "google-sub-12345",
+            "email": "unverified@gmail.com",
+            "email_verified": False,
+            "aud": "test-google-client-id.apps.googleusercontent.com",
+            "iss": "https://accounts.google.com",
+            "exp": int((now + timedelta(minutes=10)).timestamp()),
+        },
+        private_key,
+        algorithm="RS256",
+    )
+    with pytest.raises(InvalidTokenError, match="not verified"):
+        verify_google_id_token(unverified_token, "test-google-client-id.apps.googleusercontent.com")
+
+    assert verify_password("AnyPass123!", None) is False

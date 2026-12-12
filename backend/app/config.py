@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     refresh_token_expire_days: int = 7
     cookie_secure: bool = True
     max_request_size_bytes: int = 10 * 1024 * 1024  # 10 MB
+    google_client_id: str = ""
 
     @model_validator(mode="after")
     def validate_settings(self) -> "Settings":

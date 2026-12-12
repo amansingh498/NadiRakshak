@@ -1,5 +1,8 @@
+import pytest
 from fastapi.testclient import TestClient
 
+from app.config import get_settings
+from app.services.auth import InvalidTokenError
 from tests.conftest import auth_headers
 
 
@@ -123,3 +126,93 @@ def test_admin_user_and_agency_management(client: TestClient, seed_base: dict) -
         json={"email": "jb_officer@test.local", "password": "StrongPass123!"},
     )
     assert login_disabled.status_code == 403
+
+
+def test_google_auth_providers_signup_linking_and_contributor_approval(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Unconfigured by default -> 503 on /api/auth/google
+    get_settings.cache_clear()
+    prov_off = client.get("/api/auth/providers")
+    assert prov_off.status_code == 200
+    assert prov_off.json()["google_enabled"] is False
+
+    unconfigured = client.post("/api/auth/google", json={"id_token": "x" * 20})
+    assert unconfigured.status_code == 503
+
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", "demo-google-client.apps.googleusercontent.com")
+    get_settings.cache_clear()
+    try:
+        prov_on = client.get("/api/auth/providers")
+        assert prov_on.status_code == 200
+        assert prov_on.json() == {
+            "google_enabled": True,
+            "google_client_id": "demo-google-client.apps.googleusercontent.com",
+        }
+
+        def _fake_verify(id_token: str, client_id: str) -> dict:
+            assert client_id == "demo-google-client.apps.googleusercontent.com"
+            if id_token == "valid-citizen-token":
+                return {
+                    "sub": "g-sub-citizen-1",
+                    "email": "GoogleCitizen@gmail.com",
+                    "email_verified": True,
+                    "name": "Google Citizen",
+                }
+            if id_token == "valid-contrib-token":
+                return {
+                    "sub": "g-sub-contrib-1",
+                    "email": "LabUser@gmail.com",
+                    "email_verified": True,
+                    "name": "Lab Contributor",
+                }
+            raise InvalidTokenError("Invalid or expired Google ID token.")
+
+        monkeypatch.setattr("app.routers.auth.verify_google_id_token", _fake_verify)
+
+        # New citizen Google sign-up -> auto-approved with access token + refresh cookie
+        res = client.post(
+            "/api/auth/google",
+            json={"id_token": "valid-citizen-token", "account_type": "citizen"},
+        )
+        assert res.status_code == 200
+        body = res.json()
+        assert body["pending_approval"] is False
+        assert body["user"]["email"] == "googlecitizen@gmail.com"
+        assert body["user"]["role"] == "citizen"
+        assert body["user"]["auth_provider"] == "google"
+        assert "refresh_token" in res.cookies
+
+        me = client.get("/api/auth/me", headers={"Authorization": f"Bearer {body['access_token']}"})
+        assert me.status_code == 200
+        assert me.json()["user"]["email"] == "googlecitizen@gmail.com"
+
+        # Password login against Google-only account returns clean 401 (no crash)
+        pw_attempt = client.post(
+            "/api/auth/login",
+            json={"email": "googlecitizen@gmail.com", "password": "SomePassword123!"},
+        )
+        assert pw_attempt.status_code == 401
+
+        # New data_contributor Google sign-up -> pending admin approval without issuing session
+        contrib = client.post(
+            "/api/auth/google",
+            json={
+                "id_token": "valid-contrib-token",
+                "account_type": "data_contributor",
+                "organization": "Clean Water Lab",
+            },
+        )
+        assert contrib.status_code == 200
+        assert contrib.json()["pending_approval"] is True
+        assert contrib.json()["user"]["is_approved"] is False
+
+        # Subsequent login attempt before approval -> 403
+        blocked = client.post("/api/auth/google", json={"id_token": "valid-contrib-token"})
+        assert blocked.status_code == 403
+
+        # Invalid Google ID token -> 401
+        invalid = client.post("/api/auth/google", json={"id_token": "bad-google-token-value"})
+        assert invalid.status_code == 401
+    finally:
+        get_settings.cache_clear()

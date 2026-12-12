@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, ShieldAlert, UserPlus } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { GoogleSignInButton } from './GoogleSignInButton';
 
 interface AuthPageProps {
   onSuccess: () => void;
@@ -8,11 +9,28 @@ interface AuthPageProps {
 }
 
 export const LoginPage: React.FC<AuthPageProps> = ({ onSuccess, onSwitchMode }) => {
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const handleGoogleCredential = async (credential: string) => {
+    setError(null);
+    setSubmitting(true);
+    try {
+      const result = await loginWithGoogle(credential);
+      if (result.pendingApproval) {
+        setError('Contributor account is pending administrator approval before sign-in.');
+      } else {
+        onSuccess();
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in failed.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,6 +132,12 @@ export const LoginPage: React.FC<AuthPageProps> = ({ onSuccess, onSwitchMode }) 
           </button>
         </form>
 
+        <GoogleSignInButton
+          mode="signin"
+          onCredential={handleGoogleCredential}
+          onError={(msg) => setError(msg)}
+        />
+
         <div style={{ marginTop: '16px', fontSize: '0.82rem', color: '#94a3b8' }}>
           Need an account?{' '}
           <button
@@ -136,8 +160,8 @@ export const LoginPage: React.FC<AuthPageProps> = ({ onSuccess, onSwitchMode }) 
   );
 };
 
-export const RegisterPage: React.FC<AuthPageProps> = ({ onSwitchMode }) => {
-  const { register } = useAuth();
+export const RegisterPage: React.FC<AuthPageProps> = ({ onSuccess, onSwitchMode }) => {
+  const { register, loginWithGoogle } = useAuth();
   const [email, setEmail] = useState('');
   const [fullName, setFullName] = useState('');
   const [password, setPassword] = useState('');
@@ -146,6 +170,29 @@ export const RegisterPage: React.FC<AuthPageProps> = ({ onSwitchMode }) => {
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const handleGoogleRegister = async (credential: string) => {
+    setError(null);
+    setSuccessMsg(null);
+    setSubmitting(true);
+    try {
+      const result = await loginWithGoogle(credential, {
+        account_type: accountType,
+        organization: organization || undefined,
+      });
+      if (result.pendingApproval) {
+        setSuccessMsg(
+          'Contributor account created with Google and awaiting administrator approval before sign-in.'
+        );
+      } else {
+        onSuccess();
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-up failed.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -330,6 +377,12 @@ export const RegisterPage: React.FC<AuthPageProps> = ({ onSwitchMode }) => {
             {submitting ? 'Creating account...' : 'Register'}
           </button>
         </form>
+
+        <GoogleSignInButton
+          mode="register"
+          onCredential={handleGoogleRegister}
+          onError={(msg) => setError(msg)}
+        />
 
         <div style={{ marginTop: '16px', fontSize: '0.82rem', color: '#94a3b8' }}>
           Already registered?{' '}
