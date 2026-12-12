@@ -186,6 +186,7 @@ def backend_root_status(db: Session = Depends(get_db)):
         "message": "NadiRakshak Backend Server is Awake & Active.",
         "database_status": "connected",
         "monitored_rivers": rivers_count,
+        "instructions": "You can now return to https://nadi-rakshak-ruby.vercel.app and click '2. Refresh App Data'.",
     }
 
 

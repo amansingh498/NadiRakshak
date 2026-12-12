@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
+import { AlertCircle, CheckCircle2, ExternalLink, RefreshCw, X } from 'lucide-react';
 import { fetchJson, queryClient } from './api/client';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Navbar, NavTab } from './components/Navbar';
@@ -29,6 +30,7 @@ const AppContent: React.FC = () => {
   const [isAlertsOpen, setIsAlertsOpen] = useState<boolean>(false);
   const [isBatchUploadOpen, setIsBatchUploadOpen] = useState<boolean>(false);
   const [isTrackOpen, setIsTrackOpen] = useState<boolean>(false);
+  const [showServerBanner, setShowServerBanner] = useState<boolean>(true);
 
   const riversQ = useQuery<River[]>({
     queryKey: ['rivers'],
@@ -50,6 +52,8 @@ const AppContent: React.FC = () => {
   const hotspots = hotspotsQ.data?.clusters ?? [];
   const incidents = incidentsQ.data ?? [];
   const currentRiver = rivers.find((r) => r.id === selectedRiverId) || rivers[0];
+  const backendReady = !riversQ.isError && rivers.length > 0;
+  const isRefreshing = riversQ.isFetching || hotspotsQ.isFetching || incidentsQ.isFetching;
 
   const refreshAll = () => {
     qc.invalidateQueries({ queryKey: ['rivers'] });
@@ -62,6 +66,118 @@ const AppContent: React.FC = () => {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
+
+      {showServerBanner && (
+        <div
+          role="region"
+          aria-label="Cloud backend server status"
+          style={{
+            background: backendReady
+              ? 'linear-gradient(90deg, rgba(6, 78, 59, 0.95), rgba(15, 23, 42, 0.95))'
+              : 'linear-gradient(90deg, rgba(124, 45, 18, 0.95), rgba(30, 27, 75, 0.95))',
+            borderBottom: backendReady
+              ? '1px solid rgba(16, 185, 129, 0.3)'
+              : '1px solid rgba(249, 115, 22, 0.35)',
+            padding: '8px 18px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            fontSize: '0.82rem',
+            color: '#f8fafc',
+            zIndex: 1100,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            {backendReady ? (
+              <CheckCircle2 size={16} color="#34d399" style={{ flexShrink: 0 }} />
+            ) : (
+              <AlertCircle size={16} color="#fb923c" style={{ flexShrink: 0 }} />
+            )}
+
+            <span>
+              {backendReady ? (
+                <span>
+                  <strong>Server Online &amp; Active:</strong> Real-time river telemetry, satellite
+                  NDTI, and incident reporting are live.
+                </span>
+              ) : riversQ.isPending || riversQ.isFetching ? (
+                <span>
+                  <strong>Waking up backend server:</strong> The free cloud backend sleeps after
+                  inactivity and may take up to a minute to restart.
+                </span>
+              ) : (
+                <span>
+                  <strong>Notice:</strong> The free cloud backend sleeps after inactivity. If data
+                  is not loading, click to wake up the server.
+                </span>
+              )}
+            </span>
+
+            <a
+              href="https://nadirakshak.onrender.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                padding: '3px 10px',
+                borderRadius: '6px',
+                background: 'rgba(255, 255, 255, 0.15)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
+                color: '#ffffff',
+                textDecoration: 'none',
+                fontWeight: 700,
+                fontSize: '0.75rem',
+                marginLeft: '6px',
+              }}
+            >
+              <span>1. Open &amp; Wakeup Server</span>
+              <ExternalLink size={12} />
+            </a>
+
+            <button
+              type="button"
+              onClick={refreshAll}
+              disabled={isRefreshing}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                padding: '3px 10px',
+                borderRadius: '6px',
+                background: 'rgba(2, 132, 199, 0.35)',
+                border: '1px solid rgba(56, 189, 248, 0.5)',
+                color: '#e0f2fe',
+                fontWeight: 700,
+                fontSize: '0.75rem',
+                cursor: isRefreshing ? 'wait' : 'pointer',
+              }}
+            >
+              <RefreshCw size={12} className={isRefreshing ? 'spin' : ''} />
+              <span>{isRefreshing ? 'Reconnecting...' : '2. Refresh App Data'}</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowServerBanner(false)}
+            aria-label="Dismiss server status notice"
+            title="Dismiss notice"
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: '#cbd5e1',
+              cursor: 'pointer',
+              padding: '4px',
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
 
       <Navbar
         activeTab={activeTab}
