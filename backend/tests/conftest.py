@@ -6,6 +6,7 @@ os.environ.setdefault("ALLOW_SQLITE", "true")
 os.environ.setdefault("DATABASE_URL", "sqlite:///./test_nadirakshak.db")
 os.environ.setdefault("JWT_SECRET_KEY", "test-only-secret-key-at-least-32-chars-long")
 os.environ.setdefault("COOKIE_SECURE", "false")
+os.environ.setdefault("GOOGLE_CLIENT_ID", "")
 
 from collections.abc import Generator
 
