@@ -1,8 +1,11 @@
-from pathlib import Path
+from __future__ import annotations
+
+import gc
+import json
 import re
+from pathlib import Path
 from typing import Any, Optional
 
-import pdfplumber
 from sqlalchemy.orm import Session
 
 from app.models.database import PollutedRiverStretch
@@ -13,6 +16,7 @@ DEFAULT_CPCB_PDF = (
     / "data"
     / "CPCB-issued-a-Report-on-Polluted-River-Stretches-for-Restoration-of-Water-Quality-2025-SEP292025.pdf"
 )
+DEFAULT_CPCB_JSON = Path(__file__).resolve().parents[3] / "data" / "cpcb_2025_stretches.json"
 
 
 def _clean_cell(val: Optional[str]) -> str:
@@ -49,7 +53,7 @@ def _extract_state_heading(page_text: str, current_state: str) -> str:
     return current_state
 
 
-def _build_trend_lookup(pdf: pdfplumber.PDF) -> dict[tuple[str, str], str]:
+def _build_trend_lookup(pdf: Any) -> dict[tuple[str, str], str]:
     """Extract 2018-2025 trend status per (state, river_name) from comparative assessment tables."""
     trend_map: dict[tuple[str, str], str] = {}
     for page in pdf.pages[44:56]:
@@ -80,10 +84,11 @@ def _build_trend_lookup(pdf: pdfplumber.PDF) -> dict[tuple[str, str], str]:
                         river = _clean_cell(token).upper()
                         if river and river != "-":
                             trend_map[(state, river)] = status_label
+        page.flush_cache()
     return trend_map
 
 
-def _extract_station_max_bod(pdf: pdfplumber.PDF) -> dict[tuple[str, str], float]:
+def _extract_station_max_bod(pdf: Any) -> dict[tuple[str, str], float]:
     """Extract maximum observed BOD (2024) per (state, river) from Annexure tables."""
     bod_map: dict[tuple[str, str], float] = {}
     for page in pdf.pages[100:]:
@@ -104,6 +109,8 @@ def _extract_station_max_bod(pdf: pdfplumber.PDF) -> dict[tuple[str, str], float
                     key = (state, river)
                     if key not in bod_map or bod_val > bod_map[key]:
                         bod_map[key] = bod_val
+        page.flush_cache()
+    gc.collect()
     return bod_map
 
 
@@ -114,6 +121,8 @@ def parse_cpcb_2025_pdf(pdf_path: Path = DEFAULT_CPCB_PDF) -> dict[str, Any]:
     """
     if not pdf_path.exists():
         raise FileNotFoundError(f"CPCB PDF not found at {pdf_path}")
+
+    import pdfplumber
 
     records: list[dict[str, Any]] = []
     current_state = "Unknown"
@@ -159,6 +168,7 @@ def parse_cpcb_2025_pdf(pdf_path: Path = DEFAULT_CPCB_PDF) -> dict[str, Any]:
                             "parse_status": parse_status,
                         }
                     )
+            page.flush_cache()
 
     total = len(records)
     parsed = sum(1 for r in records if r["parse_status"] == "PARSED")
@@ -183,7 +193,10 @@ def parse_cpcb_2025_pdf(pdf_path: Path = DEFAULT_CPCB_PDF) -> dict[str, Any]:
 
 def load_cpcb_stretches_into_db(db: Session, pdf_path: Path = DEFAULT_CPCB_PDF) -> dict[str, Any]:
     """Load parsed CPCB 2025 stretches into polluted_river_stretches (idempotent replace)."""
-    parsed = parse_cpcb_2025_pdf(pdf_path)
+    if pdf_path == DEFAULT_CPCB_PDF and DEFAULT_CPCB_JSON.exists():
+        parsed = json.loads(DEFAULT_CPCB_JSON.read_text(encoding="utf-8"))
+    else:
+        parsed = parse_cpcb_2025_pdf(pdf_path)
     db.query(PollutedRiverStretch).delete()
     for r in parsed["records"]:
         db.add(PollutedRiverStretch(**r))

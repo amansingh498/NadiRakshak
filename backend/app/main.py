@@ -25,7 +25,7 @@ from app.models.database import (
 from app.permissions import get_current_user, public_policy, require_permission
 from app.routers.auth import router as auth_router
 from app.services.audit import append_incident_event, verify_all_chains, verify_incident_chain
-from app.services.cpcb_loader import DEFAULT_CPCB_PDF, load_cpcb_stretches_into_db
+from app.services.cpcb_loader import DEFAULT_CPCB_JSON, DEFAULT_CPCB_PDF, load_cpcb_stretches_into_db
 from app.services.health_score import calculate_river_health_score, STANDARDS
 from app.services.incidents import (
     get_incident_for_user,
@@ -155,7 +155,9 @@ def on_startup():
         db = SessionLocal()
         try:
             seed_database_internal(db)
-            if db.query(PollutedRiverStretch).count() == 0 and DEFAULT_CPCB_PDF.exists():
+            if db.query(PollutedRiverStretch).count() == 0 and (
+                DEFAULT_CPCB_JSON.exists() or DEFAULT_CPCB_PDF.exists()
+            ):
                 load_cpcb_stretches_into_db(db)
         except Exception as e:
             print(f"Startup seed notice: {e}")

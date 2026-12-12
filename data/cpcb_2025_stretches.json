@@ -1,0 +1,2931 @@
+{
+  "total_stretches": 292,
+  "parsed_with_bod": 70,
+  "unparsed_bod": 222,
+  "parse_success_rate_pct": 23.97,
+  "comparable_count": 49,
+  "classifier_agreement_count": 27,
+  "classifier_agreement_pct": 55.1,
+  "records": [
+    {
+      "state": "Andhra Pradesh",
+      "river_name": "GOSTANI",
+      "stretch_name": "RIVER GOSTANI FROM VENDRA (V), PALAKODERU (M) TO B/C YANAMADURRU DRAIN",
+      "max_bod_mgl": 4.4,
+      "published_priority_class": "III",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Andhra Pradesh",
+      "river_name": "PENNAR",
+      "stretch_name": "RIVER PENNAR A/C WITH PAPAGNI, PUSHPAGIRI (V),VALLUR (M)",
+      "max_bod_mgl": 2.6,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Andhra Pradesh",
+      "river_name": "KUNDU",
+      "stretch_name": "RIVER KUNDU, NANDYAL, NEAR OVER BDG.,NANDYAL TOWN",
+      "max_bod_mgl": 2.8,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "improved",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Andhra Pradesh",
+      "river_name": "TUNGABHADRA",
+      "stretch_name": "RIVER TUNGABHADRA FROMD/S KURNOOL, PADIDEMPADU (V) TO MANTHRALAYAM (V & M)",
+      "max_bod_mgl": 2.8,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Andhra Pradesh",
+      "river_name": "NAMCHIK",
+      "stretch_name": "RIVER NAMCHIK AT KHARSANG",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Andhra Pradesh",
+      "river_name": "SENKI",
+      "stretch_name": "RIVER SENKI AT CHANDRANAGAR, ITANAGAR, (U/S OF PACHIN RIVER)",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Andhra Pradesh",
+      "river_name": "DIBANG",
+      "stretch_name": "RIVER DIBANG AT ROING (U/S)",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Andhra Pradesh",
+      "river_name": "SUBANSIRI",
+      "stretch_name": "RIVER SUBANSIRI AT GERUKAMUKH",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "DHANSIRI",
+      "stretch_name": "RIVER DHANSIRIFROM BOKAJAN TO GANESH NAGAR",
+      "max_bod_mgl": 4.1,
+      "published_priority_class": "IV",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "BHARALU",
+      "stretch_name": "RIVER BHARALU AT GUWAHATI",
+      "max_bod_mgl": 36.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "DIGBOI",
+      "stretch_name": "RIVER DIGBOI AT LAKHIPATHE, RESERVE FOREST, DIGBOI, ASSAM",
+      "max_bod_mgl": 3.4,
+      "published_priority_class": "V",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "unknown",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "MORA BHARALI",
+      "stretch_name": "RIVER MORA BHARALI AT TEZPUR, ASSAM",
+      "max_bod_mgl": 3.4,
+      "published_priority_class": "V",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "PAMOHI GACHUK",
+      "stretch_name": "RIVER PAMOHI GACHUK, PAMOHI ROAD, GUWAHATI",
+      "max_bod_mgl": 3.4,
+      "published_priority_class": "V",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "BEGA",
+      "stretch_name": "RIVER BEGA FROM MG ROAD TO D/S OF MANGALDOI TOWN",
+      "max_bod_mgl": 3.4,
+      "published_priority_class": "V",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "HARBORA",
+      "stretch_name": "RIVER HARBORA D/S AT NARKATIAGANJ, WEST CHAMPARAN",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "KOHRA",
+      "stretch_name": "RIVER KOHRA FROM U/S RAJGHAT, MAJHAULIA TO D/S RAILWAY BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "RAMREKHA",
+      "stretch_name": "RIVER RAMREKHA FROM U/S HARINAGAR TO HARINAGAR",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "SIRSIYA",
+      "stretch_name": "RIVER SIRSIYA FROM RAXAUL TO D/S RAXAUL (KOERIA TOLA), EAST CHAMPARAN",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "GANGI",
+      "stretch_name": "RIVER GANGI AT ARA, D/S",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "GANGA",
+      "stretch_name": "RIVR GANGA FROM MANJHIGHAT DIST. CHHAPRA TO D/S NEAR CREMATION GHAT, KHALGOAN",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "SIKRAHNA",
+      "stretch_name": "RIVER SIKRAHNA FROM LAURIA-NARKATIAGANJ ROAD BRIDGE, WEST CHAMPARAN TO LAL PARSA, BETIAH",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "DHOS",
+      "stretch_name": "RIVER DHOS AT MADHWAPUR, MADHUBANI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "KAMALA",
+      "stretch_name": "RIVER KAMALA AT GAUSAGHAT, DARBHANGA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "DAHA",
+      "stretch_name": "RIVER DAHA FROM MEERGANJ TO D/S AT RENUA, SIWAN",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "LAKHANDEI",
+      "stretch_name": "RIVER LAKHANDEI FROM U/S TO D/S SITAMARHI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Assam",
+      "river_name": "PUNPUN",
+      "stretch_name": "RIVER PUNPUN FROM OBRA, AURANGABAD TO FATUHA ROAD BRIDGE, FATUHA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Chattisgarh",
+      "river_name": "SEONATH",
+      "stretch_name": "RIVER SEONATH FROM JHINGHRI VILLAGE, A/C OF SAMODA NALLA TO MOHAD",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "worse",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Chattisgarh",
+      "river_name": "HASDEO",
+      "stretch_name": "RIVER HASDEO AT U/S OF CHAMPA",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "worse",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Chattisgarh",
+      "river_name": "KHAROON",
+      "stretch_name": "RIVER KHARRON FROM B/C TO A/C KHAPRI NAHLA",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "worse",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Chattisgarh",
+      "river_name": "MAHANADI",
+      "stretch_name": "RIVER MAHANADI FROM KHAROD TO A/C RIVER MAND",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "worse",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Chattisgarh",
+      "river_name": "ARPA",
+      "stretch_name": "RIVER ARPA D/S OF BILASPUR CITY AT CHECK DAM OUTLET NEAR DEORI KHURD, BILASPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Chattisgarh",
+      "river_name": "KELO",
+      "stretch_name": "RIVER KELO D/S LAHANGAPALI BRIDGE MIDMIDA VILLAGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unchanged",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Chattisgarh",
+      "river_name": "DAMANGANGA",
+      "stretch_name": "RIVER DAMANGANGA FROM VAPI WEIR TO DAMAN JETTY",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Chattisgarh",
+      "river_name": "YAMUNA",
+      "stretch_name": "RIVER YAMUNA FROM PALLA TO ASGARPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "SAL",
+      "stretch_name": "RIVER SAL FROM RUMDER TO ORLIM BRIDGE, ORLIM",
+      "max_bod_mgl": 6.3,
+      "published_priority_class": "II",
+      "computed_priority_class": "IV",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "MAPUSA",
+      "stretch_name": "RIVER MAPUSA ON CULVERT ON HIGHWAY MAPUSA-PANAJI",
+      "max_bod_mgl": 4.5,
+      "published_priority_class": "V",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "BHADAR",
+      "stretch_name": "RIVER BHADAR D/S JETPUR VILL. AFTER CONF. OF W.WATER FROM JETPUR CITY,RIVER BHADAR AT DUBLIPAT NATIONAL HIGHWAY,(I.E. D/S JETPUR CITY),JETPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "KHARI",
+      "stretch_name": "RIVER KHARI AT LALI VILLAGE NEAR AHMEDABAD,",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "AMLAKHADI",
+      "stretch_name": "RIVER AMLAKHADI FROM PUNGAM ANKLESHWAR TO A/C AT ANKLESHWAR",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "SABARMATI",
+      "stretch_name": "RIVER SABARMATI FROM V.N. BRIDGE TO A/C WITH VATHUA",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "DHADAR",
+      "stretch_name": "RIVER DHADAR AT KOTHADA",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "MINDHOLA",
+      "stretch_name": "RIVER MINDHOLA AT STATE HIGHWAY BRIDGE SACHIN,",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "SHEDHI",
+      "stretch_name": "RIVER SHEDHI AT KHEDA,",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "AMRAVATI",
+      "stretch_name": "RIVER AMRAVATI AT VILLAGE DADHAL , TA ANKLESHWAR, BHARUCHNR RAILWAY BRIDGE, AT VILLAGE DHADHAL , TA: ANKLESHWAR, DIST BHARUCH",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "BHOGAVO",
+      "stretch_name": "RIVER BHOGAVO D/S OF SURENDRANAGAR.AT WADHWAN BRIDGE, WADHWAN, TAL. WADHWAN, DIST. SURENDRANAGAR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "GHAGGAR",
+      "stretch_name": "RIVER GHAGGAR FROM PARWANOO D/S,AMRAVATI TO OTTU WEIR",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Goa",
+      "river_name": "YAMUNA",
+      "stretch_name": "RIVER YAMUNA AT RAHIMPUR KA NAGLA TO NEAR FLYOVER BRIDGE (MAZAWALI) TO HASSANPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "YAMUNA",
+      "stretch_name": "RIVER YAMUNA FROM MANGLAURA TO PALLA, SONEPAT",
+      "max_bod_mgl": 2.8,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "YAMUNA",
+      "stretch_name": "RIVER YAMUNA FROM HATHNIKUND TP U/S JAGADHARI, MANDOLI",
+      "max_bod_mgl": 2.8,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "RATTA",
+      "stretch_name": "RIVER RATTA BEFORE CONF. TO RIVER SIRSA",
+      "max_bod_mgl": 16.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "III",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "MARKANDA",
+      "stretch_name": "RIVER MARKANDA FROM U/S KALA AMB TO NARAINGARH",
+      "max_bod_mgl": 20.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "III",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "BALD",
+      "stretch_name": "RIVER BALD D/S LANDFILLSITE AT BADDI",
+      "max_bod_mgl": 20.0,
+      "published_priority_class": "II",
+      "computed_priority_class": "III",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "SARSA (SIRSA)",
+      "stretch_name": "RIVER SARSA (SIRSA) FROM U/S SITOMARHI NALLAH TO BADDI",
+      "max_bod_mgl": 70.0,
+      "published_priority_class": "II",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "SWAN",
+      "stretch_name": "RIVER SWAN FROM D/S OF UNA AT RAMPUR BRIDGE TO DHANGLA VILLAGE",
+      "max_bod_mgl": 6.0,
+      "published_priority_class": "II",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "KAUSHALYA",
+      "stretch_name": "RIVER KAUSHALYA AT U/S PARWANOO",
+      "max_bod_mgl": 4.0,
+      "published_priority_class": "III",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "GIRI",
+      "stretch_name": "RIVER GIRI FROM D/S YASHWANT NAGAR AFTER CONF. WITH ASHWANI KHAD TO D/S SATAUN",
+      "max_bod_mgl": 1.9,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "ASHWANI KHAD",
+      "stretch_name": "ASHWANI KHAD FROM U/S OF WEIR SITE OF WTP NEAR ASHWANI BRIDGE TO U/S YASHWANT NAGAR",
+      "max_bod_mgl": 12.2,
+      "published_priority_class": "IV",
+      "computed_priority_class": "III",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "YAMUNA",
+      "stretch_name": "RIVER YAMUNA FROM POANTA SAHIB TO D/S POANTA SAHIB",
+      "max_bod_mgl": 2.8,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "BEAS",
+      "stretch_name": "RIVER BEAS FROM U/S SUJANPUR TIHRA TO D/S NADAUN TOWN AFTER CONFLUENCE OF MAAN KHAD",
+      "max_bod_mgl": 2.6,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "CHUNT KOL",
+      "stretch_name": "RIVER CHUNT KOL (MAULANA AZAD BRIDGE)",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "JHELUM",
+      "stretch_name": "RIVER JHELUM FROM CONFLUENCE POINT OF VISHAV NALLAH TO BARAMULLA D/S",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Himachal Pradesh",
+      "river_name": "TAWI",
+      "stretch_name": "RIVER TAWI FROM TAWI BRIDGE TO BALOL NALLAH, MIRAN SAHIB",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "BASANTER",
+      "stretch_name": "RIVER BASANTER D/S(R.H.S.) SAMBA (AT CHAK MANGA GUJJAR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "DEVAK",
+      "stretch_name": "RIVER DEVAK UDHAMPUR(NEAR SHIV MANDIR D/S)L.H.S.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "GAWKADAL",
+      "stretch_name": "RIVER GAWKADAL, SRG (SHERGHARI, SRG)",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "LIDDER",
+      "stretch_name": "RIVER LIDDER FROM LAVENDAR PARK TO NUNWAN",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "HARMU",
+      "stretch_name": "RIVER HARMU FROM HARMU BRIDGE TO B/C SWARNREKHA RIVER",
+      "max_bod_mgl": 9.6,
+      "published_priority_class": "III",
+      "computed_priority_class": "IV",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "SUBARNREKHA",
+      "stretch_name": "RIVER SUBARNREKHA FROM HATIA ROAD BRIDGE, RANCHI TO GHATISLA BRIDE",
+      "max_bod_mgl": 3.0,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "GALUDIH",
+      "stretch_name": "RIVER GALUDIH BARRAGE, GALUDIH, E.S",
+      "max_bod_mgl": 2.2,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "GARGA",
+      "stretch_name": "RIVER GARGA NEAR TELMUCHO BRIDGE",
+      "max_bod_mgl": 3.0,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "improved",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "KHARKAI",
+      "stretch_name": "RIVER KHARKHAI BEFORE MEETING SWARNREKHA RIVER",
+      "max_bod_mgl": 4.2,
+      "published_priority_class": "V",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "KOEL",
+      "stretch_name": "RIVER KOEL AT MANOHARPUR AFTER MEETING KOINA RIVER D/S",
+      "max_bod_mgl": 12.2,
+      "published_priority_class": "V",
+      "computed_priority_class": "III",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "KOINA",
+      "stretch_name": "RIVER KOINA RIVER, MANOHARPUR, W.S",
+      "max_bod_mgl": 2.6,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "NALKARI",
+      "stretch_name": "RIVER NALKARI TRIBUTARY AT PATRATU",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unchanged",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "DAMODAR",
+      "stretch_name": "RIVER DAMODAR FROM ROHINI PROJECT, RANCHI TO SINDRI",
+      "max_bod_mgl": 3.0,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "JUMAR",
+      "stretch_name": "RIVER JUMAR FROM KANKE DAM TO BIT MESRA, RANCHI",
+      "max_bod_mgl": 2.8,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "ARKAVATHI",
+      "stretch_name": "RIVER ARKAVATHI FROM HESARAGHATTA RESERVOIR TO D/S KANAKPURA TOWN",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "TUNGABHADRA",
+      "stretch_name": "RIVER TUNGABHADRA FROM DADESUGUR BRIDGE GAUGING STATION TO HONNALI BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "BHIMA",
+      "stretch_name": "RIVER BHIMA FROM D/S ROAD BRIDGE AT GANGAPUR VILLAGE TO GANGAPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Jharkhand",
+      "river_name": "CAUVERY",
+      "stretch_name": "RIVER CAUVERY FROM D/S KR NAGAR BRIDGE TO CONFLUENCE AT SANGAM",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KRISHNA",
+      "stretch_name": "RIVER KRISHNA FROM ANKALI BRIDGE TO D/S OF DEVASAGAR BDG",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "SHIMSHA",
+      "stretch_name": "RIVER SHIMSHA FROM D/S OF HIGHWAY BRIDGE, YEDIYUR TO D/S HALAGUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "TUNGA",
+      "stretch_name": "RIVER TUNGA AT D/S OF SHIMOGA TOWN",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "LAKSHMANTIRTHA",
+      "stretch_name": "RIVER LAKSHAMANTIRTHA FROM D/S HUNSUR TO WATER SUPPLY INTAKE POINT OF HUNSUR TOWN",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "BHADRA",
+      "stretch_name": "RIVER BHADRA AT D/S OF BHADRAVATHI TO D/S MYSORE PAPER MILL (MPM), BHADRAWATI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "GHATAPRABHA",
+      "stretch_name": "RIVER GHATAPRABHA FROM D/S MUDHOL ROAD CROSS BDG FROM DAVALSHWAR BARRAGE JACKWELL",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KABINI",
+      "stretch_name": "RIVER KABINI FROM SARAGUR VILLAGE D/S TO WATER SUPPLY INTAKE POINT TO NARASIPURA TOWN",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KAGINA",
+      "stretch_name": "RIVER KAGINA FROM D/S SADEM TO D/S SEWAGE DISPOSAL POINT",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "MALPRABHA",
+      "stretch_name": "RIVER MALPRABHA FROM BADAMI BRIDGE TO D/S OF AIHOLE TOWN",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "DAKSHINPINAKINI/ THENNPENNIYAR",
+      "stretch_name": "RIVER DAKSHINA PINAKINI/ THENPENNAIYAR FORM MUGALUR BRIDGE TO CHOKKARASANAHALLI BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "MUVATTAPUZHA",
+      "stretch_name": "RIVER MUVATTAPUZHA AT PERUVAMMUZHI BRIDGE, ERNAKULAM",
+      "max_bod_mgl": 1.3,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KALLAYI",
+      "stretch_name": "RIVER KALLAYI FROM MOORIYADU TO KOTHI BRIDGE, KOZHIKODE",
+      "max_bod_mgl": 7.8,
+      "published_priority_class": "III",
+      "computed_priority_class": "IV",
+      "trend_2018_2025": "unknown",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "PERIYAR",
+      "stretch_name": "RIVER PERIYAR FROM PATHALAM TO KODUNGALLUR,THRISSUR",
+      "max_bod_mgl": 3.5,
+      "published_priority_class": "IV",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KALLADA",
+      "stretch_name": "RIVER KALLADA FROM KULATHUPUZHA TO MUNDROTHURUTH, KOLLAM",
+      "max_bod_mgl": 5.9,
+      "published_priority_class": "IV",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KARAMANA",
+      "stretch_name": "RIVER KARMANA FROM MOONNATTUMUKKU TO THIRUVALLOM",
+      "max_bod_mgl": 15.0,
+      "published_priority_class": "IV",
+      "computed_priority_class": "III",
+      "trend_2018_2025": "unknown",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "MANIMALA",
+      "stretch_name": "RIVER MANIMALA FROM THONDRA TO KALLOOPARA",
+      "max_bod_mgl": 6.3,
+      "published_priority_class": "IV",
+      "computed_priority_class": "IV",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "ACHANKOIL",
+      "stretch_name": "RIVER ACHANKOVIL AT PANDALAM",
+      "max_bod_mgl": 3.5,
+      "published_priority_class": "V",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "AYIROOR",
+      "stretch_name": "RIVER AYIROOR AT AYIROOR BRIDGE",
+      "max_bod_mgl": 2.1,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "CHITHRAPUZHA",
+      "stretch_name": "RIVER CHITHRAPUZHA AT IRUMPANAM",
+      "max_bod_mgl": 4.2,
+      "published_priority_class": "V",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KALPATHI",
+      "stretch_name": "RIVER KALPATHI PUZHA AT KALPATHI, PALAKKAD",
+      "max_bod_mgl": 7.6,
+      "published_priority_class": "V",
+      "computed_priority_class": "IV",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KANAMPUZHA",
+      "stretch_name": "RIVER KANAMPUZHA IN KANNUR MUNCIPALITY",
+      "max_bod_mgl": 4.4,
+      "published_priority_class": "V",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KANNADIPPUZHA",
+      "stretch_name": "RIVER KANNADIPPUZHA AT THIRUNELLAYI BRIDGE, PALAKKAD",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KAVVAI",
+      "stretch_name": "RIVER KAVVAI AT KUTTIYOL PALAM",
+      "max_bod_mgl": 2.7,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Kerala",
+      "river_name": "KILLIYAR",
+      "stretch_name": "RIVER KILLIYAR AT MARUTHAMKUZHI BRIDGE, THIRUVANANTHAPURAM",
+      "max_bod_mgl": 2.2,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "KORAPUZHA",
+      "stretch_name": "RIVER KORAPUZHA AT KANAYANKODE",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "KOTHAMANGALAM",
+      "stretch_name": "RIVER KOTHAMANGALAM AT KOOROOR THODU, ERNAKULAM",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "MAMOM",
+      "stretch_name": "RIVER MAMOM AT MAMOM BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "PAMBA",
+      "stretch_name": "RIVER PAMBA AT VEEYAPURAM, ALAPPUZHA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "PULLUR",
+      "stretch_name": "RIVER PULLUR AT PULLUR BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "RAMAPURAM",
+      "stretch_name": "RIVER RAMAPURAM AT RAMAPURAM BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "VAMANAPURAM",
+      "stretch_name": "RIVER VAMANAPURAM AT VAMANAPURAM, THIRUVANANTHAPURAM",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "VARATTAAR",
+      "stretch_name": "RIVER VARATTAAR AT ARATTUKADAVU, ALAPPUZHA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "ANCHARAKANDY",
+      "stretch_name": "RIVER ANCHARAKANDY FROM ANCHARAKANDY TO ODAKADAVU BRIDGE, KANNUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "BHARATHA PUZHA",
+      "stretch_name": "RIVER BHARATHAPUZHA AT PATTAMBI TO KUTTIPPURAM",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "ITHIKKARA",
+      "stretch_name": "RIVER ITHIKKARA FROM ITHIKKARA TO KALLADATHANNI, KOLLAM",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "KADAMBRAYAR",
+      "stretch_name": "RIVER KADAMBYAR FROM MANCKAKADAVU TO BRAHMAPURAM",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "KAKKAD",
+      "stretch_name": "RIVER KAKKAD FROM VARANAM KADAVU BRIDGE TO KAKKAD",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "KUPPAM",
+      "stretch_name": "RIVER KUPPAM FROM RAYAROM TO THALIPARAMBA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "PERUVAMBA",
+      "stretch_name": "RIEVR PERUVAMBA FROM CHANDAPURA TO PERUMBA BRIDGE, KANNUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "THALASSERY",
+      "stretch_name": "RIVER THALESSARY FROM KUNDUCHIRA TO KODUVALLY, KANNUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "VALAPATTANAM",
+      "stretch_name": "RIVER VALAPATTANAM FROM IRRITY BRIDGE TO PARASSINIKADAVU",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "CHAMBAL",
+      "stretch_name": "RIVER CHAMBAL FROM NAGDA D/S TO FISH FARM NEAR GANDHISAGAR DAM",
+      "max_bod_mgl": 40.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "KHAN",
+      "stretch_name": "RIVER KHAN FROM KABIT KHEDI TO RAMWASA STOP DAM",
+      "max_bod_mgl": 36.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "BETWA",
+      "stretch_name": "RIVER BETWA AT KANJIA ROAD BRIDGE, KANJIA TO D/S AFTER MIXING OF RIVER BAIS AT VIDISHA",
+      "max_bod_mgl": 4.7,
+      "published_priority_class": "II",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "HIRAN",
+      "stretch_name": "RIVER HIRAN AFTER MIXING PARIYAT RIVER NEAR ROAD BRIDGE AT VILL GANIYARI, JABALPUR",
+      "max_bod_mgl": 12.0,
+      "published_priority_class": "III",
+      "computed_priority_class": "III",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "KSHIPRA",
+      "stretch_name": "RIVER KSHIPRA FROM U/S OF MAHIDPUR CITY TO TRIVENI SANGAM",
+      "max_bod_mgl": 14.0,
+      "published_priority_class": "III",
+      "computed_priority_class": "III",
+      "trend_2018_2025": "improved",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "KUNDA",
+      "stretch_name": "RIVER KUNDA AT KHARGONE",
+      "max_bod_mgl": 3.4,
+      "published_priority_class": "IV",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Madhya Pradesh",
+      "river_name": "SONE",
+      "stretch_name": "RIVER SONE AT CHITAWAL NEAR ROAD BRIDGE CHITRANGI, DIST",
+      "max_bod_mgl": 2.3,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "improved",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "BASIL",
+      "stretch_name": "RIVER BASLI GOHAD DAM, GOHAD",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "GOUR",
+      "stretch_name": "RIVER GOUR NEAR BHOGDWAR WSS INTAKE POINT, JABALPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "KALIASOT",
+      "stretch_name": "RIVER KALIASOT NEAR ROAD BRIDGE, MANDIDEEP",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "MANDAKINI",
+      "stretch_name": "RIVER MANDAKINI AT CHITRAKUT",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "NARMADA",
+      "stretch_name": "RIVER NARMADA AT HANUMANTHIA, KHANDWA",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "SINDH",
+      "stretch_name": "RIVER SINDH AT DABRA, M.P",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "WARDHA",
+      "stretch_name": "RIVER WARDHA AT VILLAGE BANGAON NEAR PANDHURNA (MP & MAHARASHTRA)",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "MAHI",
+      "stretch_name": "RIVER MAHI FROM BAJNA VILLAGE TO D/S KADANA DAM",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "PARVATI",
+      "stretch_name": "RIVER PARVATI FROM D/S VINDHYACHAL NALLA TO INTAKE POINT PILLUKHEDI, RAJGARH",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "TAPI",
+      "stretch_name": "RIVER TAPI AT HATNUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "TONS",
+      "stretch_name": "RIVER TONS FROM MADHAVGARH TO NEAR PHED W/S INTAKE POINT, SATNA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "KALU",
+      "stretch_name": "RIVER KALU AT ATALE VILLAGE, VILLAGE- ATALE, TALUKA- KALYAN, DISTRICT- THANE.",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "MITHI",
+      "stretch_name": "RIVER MITHI NEAR ROAD BRIDGE, VILLAGE- MAHIM, TALUKA- BANDRA, DISTRICT- MUMBAI.",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "BHIMA",
+      "stretch_name": "RIVER BHIMA FROM U/S OF VITHALWADI NEAR SHANKAR MANDIR TO TAKLI, SOLAPUR DISTRICT",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "MULA",
+      "stretch_name": "RIVER MULA FROM HARRISON BRIDGE TO AUNDH BRIDGE , PUNE",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "MULA - MUTHA",
+      "stretch_name": "RIVER MULA-MUTHA FROM MUNDHAWA BRIDGE TO D/S OF THEUR, PUNE",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "PAWANA",
+      "stretch_name": "RIVER PAWANA FROM SANGAVIGAON TO DAPODI BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "BINDUSARA",
+      "stretch_name": "RIVER BINDUSA\\ ]RA AT BEED, NEAR INTAKE WATER PUMP HOUSE AT DAM, VILLAGE- PALIGAON, TALUKA- BEED, DISTRICT- BEED.",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "PEDHI",
+      "stretch_name": "RIVER PEDHI NEAR ROAD BRIDGE AT DADHI- PEDHI VILLAGE, VILLAGE- DADHI- PEDHI, TALUKA- BHATKULI, DISTRICT- AMRAVATI.",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "SINA",
+      "stretch_name": "RIVER SINA NEAR LABOTI TOLL NAKA, VILLAGE. LABOTI, TALUKA. MOHAL, DISTRICT. SOLAPUR.",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "CHANDRABHAGA",
+      "stretch_name": "RIVER CHANDRABHAGA AT U/S OF PANDHARPUR TOWN TO D/S OF PANDHARPUR TOWN",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "GODAVARI",
+      "stretch_name": "RIVER GODAVARI FROM U/S OF GANGAPUR DAM TO BELUR,DHARMADABAD, NANDED",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "INDRAYANI",
+      "stretch_name": "RIVER INDRAYANI FROM U/S MOSHIGAON TO D/S OF ALANDIGAON",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "KUNDALIKA",
+      "stretch_name": "RIVER KUNDALIKA FROM DHATAV AT JACKWELL TO SALAV BRIDGE RAIGAD",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "NIRA",
+      "stretch_name": "RIVER NIRA FROM SAROLA VILLAGE TO SANGAVI VILLAGE, SATARA",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "SAVITRI",
+      "stretch_name": "RIVER SAVITRI FROM DADLI ROAD BRIDGE TO OVALE VILLAGE, VILLAGE, RAIGAD",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "AMBA",
+      "stretch_name": "RIVER AMBA AT D/S OF WAKEN BRIDGE, VILLAGE- WAKEN PHATA, TALUKA- ROHA, DISTRICT- RAIGAD. ( U/S OF THE JACKWELLS OF M/S SUPREME PETROCHEMICALS & MIDC )",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "GHOD",
+      "stretch_name": "RIVER GHOD AT SHIRUR, VILLAGE. SHIRUR, TALUKA. SHIRUR, DISTRICT. PUNE.",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "KOLAR",
+      "stretch_name": "RIVER KOLAR BEFORE CONFLUENCE WITH KANHAN RIVER AT WAREGAON BRIDGE, VILLAGE- WAREGAON, TALUKA- KAMPTEE,",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "KOYNA",
+      "stretch_name": "RIVER KOYNA AT KARAD, VILLAGE- KARAD,TALUKA- KARAD, DISTRICT- SATARA.",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "MANJRA",
+      "stretch_name": "RIVER MANJRA AT D/S OF LATUR, NEAR LATUR- NANDED BRIDGE, VILLAGE- BHATKHEDA, TALUKA- LATUR, DISTRICT- LATUR.",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "MORNA",
+      "stretch_name": "RIVER MORNA D/S OF RAILWAY BRIDGE AKOLA",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "VEL",
+      "stretch_name": "RIVER VEL AT SHIKRAPUR, VILLAGE. SHIKRAPUR, TALUKA. SHIRUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "KANHAN",
+      "stretch_name": "RIVER KANHAN FROM D/S VIDARBHA PAPER MILLS TO D/S NAGPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "KRISHNA",
+      "stretch_name": "RIVER KRISHNA FROM GANPATI GHAT, SATARA TO KURUNDWAD, KOLHAPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "PATALGANGA",
+      "stretch_name": "RIVER PATALGANGA FROM GAGANGIRI MAHARAJ TEMPLEE TO D/S KHARPADA BRIDGE, RAIGAD",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "PENGANGA",
+      "stretch_name": "RIVER PENGANGA FROM MEHKAR -BULDANA ROAD BRIDGE TO UMARKHED, YAMTAWAL",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "SURYA",
+      "stretch_name": "RIVER SURYA FROM MIDC PUMPING STATION PALGHAR TO VASAI-VIRAR WATER INTAKE SCHEME, PALGHAR",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "TAPI",
+      "stretch_name": "RIVER TAPI FROM BURHANPUR TO UBAD VILLAGE, SHAHADA",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "VENNA",
+      "stretch_name": "RIVER VENNA FROM MAHABALESHWAR VILLAGE, SATARA TO MAHULI VILLAGE, SATARA",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "BORI",
+      "stretch_name": "RIVER BORI D/S OF AMALNER, VILLAGE- AMALNER, TALUKA- JALGAON, DISTRICT- JALGAON.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "BURAI",
+      "stretch_name": "RIVER BURAI BEFORE CONFLUENCE TO TAPI RIVER, VILLAGE- MUKUDAS, TALUKA- DHULE, DISTRICT- DHULE.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "GOMAI",
+      "stretch_name": "RIVER GOMAI D/S. OF SHAHADA, VILLAGE- SHAHADA,TALUKA- DHULE",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "HIWARA",
+      "stretch_name": "RIVER HIWARA AT D/S OF PACHORA, VILLAGE- PACHORA,TALUKA- JALGAON,DISTRICT- JALGAON.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "KAN",
+      "stretch_name": "RIVER KAN AT SAKRI WATER WORKS, VILLAGE. SAKRI, TALUKA. DHULE, DISTRICT. DHULE.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Maharashtra",
+      "river_name": "MOR",
+      "stretch_name": "RIVER MOR NEAR PADALASHE, VILLAGE- PADALASHE,TALUKA- JALGAON, DISTRICT- JALGAON.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "MUTHA",
+      "stretch_name": "RIVER MUTHA AT KHADAKVASLA DAM, VILLAGE- KHADAKVASLA,TALUKA- HAWELI, DISTRICT- PUNE.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "PANCHGANGA",
+      "stretch_name": "RIVER PANCHAGANGA AT ICHALKARANJI NEAR MIDC INTAKE WELL. VILLAGE. SHIRADHWAD ICHALKARANJI GHAT), TALUKA.HATKANANGALE, DISTRICT. KOLHAPUR.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "PANZARA",
+      "stretch_name": "RIVER PANZARA NEAR PANZARAKAN SSK LTD, VILLAGE- PANZARA,TALUKA- DHULE, DISTRICT- DHULE.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "PEHLAR DAM",
+      "stretch_name": "PEHLAR DAM ON PEHLAR RIVER- INLET OF WATER WORKS, VILLAGE- PEHLAR, TALUKA- VASAI, DISTRICT- PALGHAR.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "RANGAVALI",
+      "stretch_name": "RIVER RANGAVALI AT D/S OF NAVAPUR NEAR RANGAVALI BRIDGE, VILLAGE- NAVAPUR, DISTRICT- NANDURBAR.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "TANSA",
+      "stretch_name": "RIVER TANSA NEAR ROAD BRIDGE, VILLAGE- DAKEWALI, TALUKA- WADA, DISTRICT- PALGHAR.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "TITUR",
+      "stretch_name": "RIVER TITUR AT D/S OF CHALISGAON, VILLAGE. CHALISGAON, TALUKA. JALGAON, DISTRICT. JALGAON.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "URMODI",
+      "stretch_name": "RIVER URMODI AT NAGTHNE KT WARE, VILLAGE- NAGTHANE,TALUKA- SATARA, DISTRICT- SATARA.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "VAITARNA",
+      "stretch_name": "RIVER VAITARNA NEAR ROAD BRIDGE, VILLAGE- GANDHARE, TALUKA- WADA, DISTRICT- PALGHAR.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "VASHISHTI",
+      "stretch_name": "RIVER VASHISHTI AT U/S OF POPHALI NEAR KONPHANSAWANE BRIDGE, VILLAGE- POPHALI, TALUKA- CHIPLUN, DISTRICT- RATNAGIRI.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "WAGHUR",
+      "stretch_name": "RIVER WAGHUR AT- SAKEGAON BEFORE CONFLUENCE WITH TAPI RIVER, VILLAGE- SAKEGAON, TALUKA- JALGAON",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "BHATSA",
+      "stretch_name": "RIVER BHATSA FROM SATNEL, SHAHAPUR TO D/S OF PISE DAM",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "DARNA",
+      "stretch_name": "RIVER DARNA FROM ASWALI TO CHEHEDI WATER WORKS TO AFTER CONF. OF TAMLA NALLAH, BURDWAN",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "GIRNA",
+      "stretch_name": "RIVER GIRNA FROM GIRNA PUMP HOUSE TO MALEGAON ROA BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "PURNA",
+      "stretch_name": "RIVER PURNA FROM ACHALPUR- AMRAVATI ROAD BRIDGE TO U/S DHULESHWAR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "ULHAS",
+      "stretch_name": "RIVER ULHAS FROM U/S OF BADLAPUR WATER WORKS TO U/S NRC BUND, MOHANE-KALYAN",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "WAINGANGA",
+      "stretch_name": "RIVER WAINGANGA FROM D/S OF ELLORA PAPER MILLS, BHANDRA TO ASHTI VILLAGE, CHANDRAPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "WARDHA",
+      "stretch_name": "RIVER WARDHA FROM PULGAON, WARDHA TO RAJURA BRIDGE, CHANDRAPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Manipur",
+      "river_name": "WENA",
+      "stretch_name": "RIVER WENA FROM U/S TO D/S MOHATA MILLS, WARDHA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "CHAKPI",
+      "stretch_name": "RIVER CHAKPI AT CHAKPIKARONG",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "IJEI",
+      "stretch_name": "RIVER IJEI AT NONEY BRIDGE, NONEY",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "IRANG",
+      "stretch_name": "RIVER IRANG AT TAMENGLONG",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "KHUJAIROK",
+      "stretch_name": "RIVER KHUJAIROK NEAR ELORA HOTEL ROAD, MOREH",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "LEIMAKHONG",
+      "stretch_name": "RIVER LEIMAKHONG NEAR KANTO AWANG LEIKAI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "MAHA",
+      "stretch_name": "RIVER MAHA NEAR KOMLATHABI BAZAR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "SEKMAI",
+      "stretch_name": "RIVER SEKMAI RIVER, KAKCHING",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "THONGJAOROK",
+      "stretch_name": "RIVER THONGJAOROK AT THONGJAOROK BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "TUPUL",
+      "stretch_name": "TUPUL RIVER AT TUPUL BRIDGE, NONEY",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "BARAK",
+      "stretch_name": "RIVER BARAK FROM SENAPATI TO N.H. 53, TAMENGLONG",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "IMPHAL",
+      "stretch_name": "RIVER IMPHAL FROM LEIKINTHABI ROAD, AWANG SEKMAI TO SAMUROU",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "IRIL",
+      "stretch_name": "RIVER IRIL FROM KANGLA SIPHAI TO LILONG",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "KHUGA",
+      "stretch_name": "RIVER KHUGA FROM TUITHA DAM TO RENGKAI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "KONGBA",
+      "stretch_name": "RIVER KONGBA FROM IRONG TO IRANPHAM",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "MANIPUR",
+      "stretch_name": "RIVER MANIPUR FROM THOUBAL TO ETHAI BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "NAMBUL",
+      "stretch_name": "RIVER NAMBUL FROM SINGDA DAM TO BISHNUPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "THOUBAL",
+      "stretch_name": "RIVER THOUBAL FROM SHONG KONG TO YARIPOK",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "WANGJING",
+      "stretch_name": "RIVER WANGJING FROM WANGJING TO HEIROK",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "UMKHRAH",
+      "stretch_name": "RIVER UMKHRAH FROM DEMTHRING TO MAWPDANG, MAWLAI",
+      "max_bod_mgl": 49.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "unknown",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Meghalaya",
+      "river_name": "UMSHYRPI",
+      "stretch_name": "RIVER UMSHYRPI FROM UMSHYRPI BRIDGE TO LAW COLLEGE, DHANKET",
+      "max_bod_mgl": 53.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "unknown",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "CHITE STREAM",
+      "stretch_name": "RIVER CHITE NEAR SIPMIU'S STP TO ARMED VENG",
+      "max_bod_mgl": 28.0,
+      "published_priority_class": "II",
+      "computed_priority_class": "II",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "TUIKUAL STREAM",
+      "stretch_name": "RIVER TUIKUAL STREAM FROM U/S TO D/S, REIEK KAI",
+      "max_bod_mgl": 30.0,
+      "published_priority_class": "II",
+      "computed_priority_class": "II",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "LAWIBUAL STREAM",
+      "stretch_name": "LAWIBUAL STREAM,",
+      "max_bod_mgl": 17.0,
+      "published_priority_class": "III",
+      "computed_priority_class": "III",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "TUIPUI",
+      "stretch_name": "RIVER TUIPUI",
+      "max_bod_mgl": 1.0,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "improved",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "SANUO RU",
+      "stretch_name": "SANUO RU BELOW NEW SECRETARIAT",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "DHANSIRI",
+      "stretch_name": "RIVER DHANSIRI FROM KHATKATI GATE TO GANESH NAGAR",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "GANGUA",
+      "stretch_name": "RIVER GANGUA FROM NEAR RAJDHANI COLLEGE TO VADIMULA",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "MANGALA",
+      "stretch_name": "RIVER MANGALA AT PURI D/S GOLASAHI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "SERUA",
+      "stretch_name": "RIVER SERUA AT CUTTACK FD/S (SERUA) AT SANKHATRASA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "BRAHMANI",
+      "stretch_name": "RIVER BRAHMANI FROM D/S PANPOSH AT DEOGAN TO ROURKELA FD/S AT ATTAGHAT",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "DAYA",
+      "stretch_name": "RIVER DAYA FROM FD/S TO D/S BHUBANESWAR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Mizoram",
+      "river_name": "KATHJODI",
+      "stretch_name": "RIVER KATHJODI FROM CUTTACK FD/S AT MATTAGAJPUR TO D/S",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "CHUNNAMBAR",
+      "stretch_name": "CHUNNAMBAR RIVER, KILINJIKUPPAM ROAD, NONANKUPPAM, PUDUCHERRY.",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "CORINGA",
+      "stretch_name": "CORINGA RIVER (TIDAL LOCK), LE CAFE RESTAURANT, YANAM, U.T OF PUDUCHERRY",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "GHAGGAR",
+      "stretch_name": "RIVER GHAGGAR FROM D/S PARWANOO TO D/S SARDULGARH",
+      "max_bod_mgl": 142.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "SUTLEJ",
+      "stretch_name": "RIVER SUTLEJ FROM NANGAL TO HARIKE BRIDGE, AMRITSAR",
+      "max_bod_mgl": 60.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "VISHWAMITRI",
+      "stretch_name": "RIVER VISHWAMITRI NEAR NEWTA DAM,JAIPUR TO D/S KHALIPUR VILLAGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "BANAS",
+      "stretch_name": "RIVER BANAS AT DHANARI DAM, NEAR SWAROOPGANJ, SIROHI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "GAMBHIRI",
+      "stretch_name": "RIVER GAMBHIRI NEAR BUS STAND (OLD CITY BRIDGE), CHITTORGARH",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "JAWAI",
+      "stretch_name": "RIVER JAWAI AT JAWAI DAM, SIROHI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "KELWARA",
+      "stretch_name": "RIVER KELWARA RESERVIOR, N/V KELWARA, TEHSIL-KUMBHALGARH DIST- RAJSAMAND, (UPSTREAM OF KHARI RIVER)",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "KOTHARI",
+      "stretch_name": "RIVER KOTHARI AT KOTHARI DAM, BHILWARA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "PIPLAD",
+      "stretch_name": "RIVER PIPLADAT PIPLAD DAM, BHAWANI MANDI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "BERACH",
+      "stretch_name": "RIVER BERACH AT GHOSUNDA DAM TO VILLAGE-NAGARI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Punjab",
+      "river_name": "CHAMBAL",
+      "stretch_name": "RIVER CHAMBAL AT GANDHI SAGAR DAM, RAWATBHATA TO DHOLPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "MANEY KHOLA",
+      "stretch_name": "RIVER MANEY KHOLA AFTER CONFLUENCS WITH RAY KHOLA AT ADAMPOOL AFTER MEETING WASTE OF STP, GANGTOK",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "RANGPO",
+      "stretch_name": "RIVER RANGPO FROM D/S DAM SITE TO POWER HOUSE",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "RANICHU",
+      "stretch_name": "RIVER AFTER CONFLUENCE OF RANICHU AND RORACHU AT RANIPOOL",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "SARABANGA",
+      "stretch_name": "RIVER SARABANGA AT EDAPADI AT SALEM, D/S OF TEXTILE DYEING INDUSTRIES EFFLUENT",
+      "max_bod_mgl": 80.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "THIRUMANIMUTHARU",
+      "stretch_name": "RIVER THIRUMANIMUTHARU AT SALEM, D/S OF SAGO & TEXTILE DYING INDUSTRIES",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "VASISTA",
+      "stretch_name": "RIVER VASISTA AT THULUKANNUR AT SALEM, D/S OF SAGO INDUSRIES EFFLUENT",
+      "max_bod_mgl": 160.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "ADYAR",
+      "stretch_name": "RIVER ADYAR AT EKKATTUTHANGAL TO NEAR BOAT CLUB",
+      "max_bod_mgl": 52.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "COOUM",
+      "stretch_name": "RIVER COOUM FROM POONAMALLE TO NEAR CENTRAL JAIL",
+      "max_bod_mgl": 54.0,
+      "published_priority_class": "I",
+      "computed_priority_class": "I",
+      "trend_2018_2025": "newly_identified",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "CAUVERY",
+      "stretch_name": "RIVER CAUVERY AT ERODE NEAR VIRAPALAYAM TO PITCHAVARAM",
+      "max_bod_mgl": 9.0,
+      "published_priority_class": "III",
+      "computed_priority_class": "IV",
+      "trend_2018_2025": "improved",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "THAMIRABARANI",
+      "stretch_name": "RIVER THAMIRABARANI FROM TIRUNELVELI D/S TO KALLIDAI - KURICHI, TIRUNEVELI",
+      "max_bod_mgl": 3.1,
+      "published_priority_class": "IV",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "worse",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "BHAVANI",
+      "stretch_name": "RIVER BHAVANI AT SIRUMUGAI",
+      "max_bod_mgl": 2.9,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "improved",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "VAIGAI",
+      "stretch_name": "RIVER VAIGAI AT MADURAI D/S",
+      "max_bod_mgl": 7.0,
+      "published_priority_class": "V",
+      "computed_priority_class": "IV",
+      "trend_2018_2025": "unknown",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "MUSI",
+      "stretch_name": "RIVER MUSI FROM BAPUGHAT TO BEFORE CONFLUENCE OF RIVER KRISHNA AT WADAPALLY",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "KRISHNA",
+      "stretch_name": "RIVER KRISHNA FROM GADWAL BRIDGE TO WADAPALLY",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "MANERU",
+      "stretch_name": "RIVER MANERU FROM GHATTEPALLI (V) NEAR SULTHANABAD, KARIMNAGAR TO MSW SITE",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tamil Nadu",
+      "river_name": "MANJEERA",
+      "stretch_name": "RIVER MANJEERA FROM SINGUR TO PAPANNAPET, MEDAK DIST.",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "HAORA",
+      "stretch_name": "RIVER HAORA AT DASHAMIGHAT, WEST TRIPURA",
+      "max_bod_mgl": 3.1,
+      "published_priority_class": "V",
+      "computed_priority_class": "V",
+      "trend_2018_2025": "unchanged",
+      "parse_status": "PARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "BAHELA",
+      "stretch_name": "RIVER BAHELA AT BADLI VILLAGE LOHIYA BRIDGE , TANDA (U.P.)",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "KALI EAST",
+      "stretch_name": "RIVER KALI EAST AT KHARKHODA-PARIKSHIT GARH ROAD, VILL. KOL, MEERUT",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "HINDON",
+      "stretch_name": "RIVER HINDON FROM SAHARANPUR D/S TO NOIDA D/S",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "KALINADI",
+      "stretch_name": "RIVER KALINADI FROM U/S OF MUZAFFAR NAGAR TO GUMATIYA VILLAGE ,KANNAUJ",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "YAMUNA",
+      "stretch_name": "RIVER YAMUNA FROM ASGARPUR TO MOHENA",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "YAMUNA",
+      "stretch_name": "RIVER YAMUNA FROM SHAHPUR TO HAMIRPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "II",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "GANGA",
+      "stretch_name": "RIVER GANGA FROM NANAMAU GANGA BRIDGE, LUCKNOW TO KANPUR D/S (JANA VILLAGE), U.P",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "GOMTI",
+      "stretch_name": "RIVER GOMTI FROM MOHMEAK U/S TO VARANASI",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "VARUNA",
+      "stretch_name": "RIVER VARUNA FROM B/C WITH GANGA TO RAMESHWAR",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "GANGA",
+      "stretch_name": "RIVER GANGA FROM BIJNOR TO DURJANPUR, KANNAUJ D/S AND ALONG ROAD BRIDGE TARIGHAT",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "GHAGHARA",
+      "stretch_name": "RIVER GHAGHARA FROM BARHALGANJ TO TURTIPAR,DEORIA D/S",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "RAPTI",
+      "stretch_name": "RIVER RAPTI A/C HONIN RIVER TO RAJGHAT, GORAKHPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "RIHAND",
+      "stretch_name": "RIVER RIHAND AT RENUKUT D/S, U.P.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "SARYU",
+      "stretch_name": "RIVER SARYU AT AYODHYA AT MAIN BATHING GHAT, U.P.",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Tripura",
+      "river_name": "BETWA",
+      "stretch_name": "RIVER BETWA BEFORE CONF. YAMUNA AT HAMIRPUR TO DOWNSTREAM AT SUKMA-DUKMA DAM",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "SUSWA",
+      "stretch_name": "RIVER SUSWA AT MATHURAWALA, DEHRADUN",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "BANGANGA",
+      "stretch_name": "RIVER BANGANGA FROM U/S IDRISHPUR TO D/S SHUKRA TAL",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "BHELLA",
+      "stretch_name": "RIVER BHELLA U/S OF KASHIPUR TO D/S OF LOHIYA BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "DHELLA",
+      "stretch_name": "RIVER DHELLA D/S AT THAKURDWARA ALIGANJ ROAD TO ADAMPUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "KALYANI",
+      "stretch_name": "RIVER KALYANI FROM U/S TO D/S PANTNAGAR INDUSRIAL AREA",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "TONS",
+      "stretch_name": "RIVER TONS AT HARIPUR (U.K.)",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "KICHHA",
+      "stretch_name": "RIVER KICHHA FROM KICHHA TO PULL BATTA",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "KOSI",
+      "stretch_name": "RIVER KOSI FROM FROM BAJPUR ROAD BRIDGE TO DADYAL BRIDGE",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "PILKHAR",
+      "stretch_name": "RIVER PILKHAR AT BILASPUR TO RAMPUR, BHOT",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "RAMGANGA",
+      "stretch_name": "RIVER RAMGANGA FROM KALAGARHBARRAGE,KALAGARH TO BIJNAUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "YAMUNA",
+      "stretch_name": "RIVER YAMUNA AT DAK PATHER (UTTARAKHAND)",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "NANDOUR",
+      "stretch_name": "RIVER NANADOUR FROM U/S TO D/S AT SITARGANJ INDUSTRIAL AREA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "MAHANANDA",
+      "stretch_name": "RIVER MAHANANDA FROM D/S RAMGHAT, DARJEELING TO SILGURI",
+      "max_bod_mgl": null,
+      "published_priority_class": "I",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "BINDYADHARI",
+      "stretch_name": "RIVER BINDYADHARI FROM U/S HAROA BRIDGE TO D/S OF BINDYADHARI AT MALANCHA BURNING GHAT",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "CHURNI / MATHABHANGA",
+      "stretch_name": "RIVER CHURNI FROM MAJHADIA TO RANAGHAT TOWN AND RIVER MATHABHANGA FROM GOBINDAPUR TO NADIA",
+      "max_bod_mgl": null,
+      "published_priority_class": "III",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "KAROLA",
+      "stretch_name": "RIVER KAROLA, D/S OF JALPAIGURI, NEAR MIN BHAWAN, JALPAIGURI",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "TARAPITH",
+      "stretch_name": "RIVER U/S TO D/S TARAPITH, BIRBHUM",
+      "max_bod_mgl": null,
+      "published_priority_class": "IV",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "DWARAKESHWAR",
+      "stretch_name": "RIVER DWARAKESHWAR WATER INTAKE POINT FOR BANKURA TOWN ON DWARAKESHWAR, BANKURA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "JALANGI",
+      "stretch_name": "RIVER JALANGI, D/S OF KRISHNA NAGAR, NADIA",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "JALDHAKA",
+      "stretch_name": "RIVER JALDHAKA AT DHUPGURI",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "DAMODAR",
+      "stretch_name": "RIVER DAMODAR AT ANDAL U/S TO AFTER CONF. OF TAMLA NALLAH",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    },
+    {
+      "state": "Uttarakhand",
+      "river_name": "GANGA",
+      "stretch_name": "RIVER GANGA FROM BAHARAMPORE, MURSHIDABAD TO DIAMOND HARBOUR",
+      "max_bod_mgl": null,
+      "published_priority_class": "V",
+      "computed_priority_class": null,
+      "trend_2018_2025": "unknown",
+      "parse_status": "UNPARSED"
+    }
+  ]
+}
