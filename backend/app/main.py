@@ -25,7 +25,7 @@ from app.models.database import (
 from app.permissions import get_current_user, public_policy, require_permission
 from app.routers.auth import router as auth_router
 from app.services.audit import append_incident_event, verify_all_chains, verify_incident_chain
-from app.services.cpcb_loader import load_cpcb_stretches_into_db
+from app.services.cpcb_loader import DEFAULT_CPCB_PDF, load_cpcb_stretches_into_db
 from app.services.health_score import calculate_river_health_score, STANDARDS
 from app.services.incidents import (
     get_incident_for_user,
@@ -150,12 +150,15 @@ from app.services.seeder import seed_database_internal
 @app.on_event("startup")
 def on_startup():
     if settings.env == "demo" and settings.auto_seed_demo:
+        db = SessionLocal()
         try:
-            db = SessionLocal()
             seed_database_internal(db)
-            db.close()
+            if db.query(PollutedRiverStretch).count() == 0 and DEFAULT_CPCB_PDF.exists():
+                load_cpcb_stretches_into_db(db)
         except Exception as e:
             print(f"Startup seed notice: {e}")
+        finally:
+            db.close()
 
 @app.get("/health", dependencies=[Depends(public_policy)])
 def liveness_check():
